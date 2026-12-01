@@ -19,6 +19,7 @@
 
 \pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0.2in}\color{ink}
 \newcommand{\body}{\fontsize{26}{32}\selectfont}%
+\newcommand{\bigbody}{\fontsize{29}{37}\selectfont}\newcommand{\midbody}{\fontsize{27}{34}\selectfont}%
 \newcommand{\capsz}{\fontsize{23}{29}\selectfont}
 \newcommand{\hd}[1]{\par\vspace{0.15in}{\rmfamily\fontsize{36}{42}\selectfont\color{mats}\MakeUppercase{#1}}\par\vspace{0.1in}}
 \DeclareCaptionFont{poster}{\capsz\color{grey}}\captionsetup{font=poster,labelfont=bf}
@@ -55,7 +56,11 @@
 
 \end{minipage}%
 \hspace{0.6in}%
-\begin{minipage}[t]{6.6in}\vspace{0pt}\setlength{\parskip}{0.2in}
+\begin{minipage}[t]{5.4in}\vspace{0pt}\setlength{\parskip}{0.2in}\raggedright\midbody%
+\hd{Why it matters}
+Alignment approaches lean on the hypothesis: \textbf{persona vectors}, \textbf{weak-to-strong generalisation},
+\textbf{alignment pre-training}. Each is less reliable if post-training builds new mechanisms.
+
 \hd{Existing evidence cannot test it}
 Most evidence is behavioural, and different mechanisms can produce the same behaviour. Mechanistic studies find
 examples of reuse, but never test whether their methods could detect a new mechanism.
@@ -70,13 +75,9 @@ A variable of the fine-tune $F$ is \emph{reused} for a behaviour when it is
 The \textbf{rescale rate} $\rho$ measures retention: the share of $F$'s change to its necessary variables that
 rescales $M$'s mechanisms.
 
-\hd{Why it matters}
-Alignment approaches lean on the hypothesis: \textbf{persona vectors}, \textbf{weak-to-strong generalisation},
-\textbf{alignment pre-training}. Each is less reliable if post-training builds new mechanisms.
-
 \end{minipage}%
 \hspace{0.6in}%
-\begin{minipage}[t]{7.2in}\vspace{0pt}\setlength{\parskip}{0.2in}
+\begin{minipage}[t]{8.4in}\vspace{0pt}\setlength{\parskip}{0.2in}\bigbody
 \hd{Methods}
 Goodfire's 67M Pile model, which has a VPD.
 \begin{itemize}
