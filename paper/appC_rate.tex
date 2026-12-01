@@ -1,0 +1,131 @@
+\section[The rescale rate]{The rescale rate}\label{sec:app_approx}
+
+\subsection[Proof and measurement]{Proof and measurement}\label{sec:app_measure_rho}
+
+\paragraph{Proof that $\rho = 1$ exactly when $R_{\sim_{\text{scale}}} = K$.}
+\begin{proof}
+Fix $u$. If $f^M_u$ is zero on every setting that occurs, $u$ is retained exactly when $f^F_u$ is too, that is when
+$d_u = 0$; and $e_u = 0$, so $e_u = d_u$ exactly when $u$ is retained.
+
+Otherwise, since $\mathbb{E}_u\langle\Delta_u, f^M_u\rangle = (c_u - 1)\,\mathbb{E}_u\lVert f^M_u\rVert^2$, for
+$c_u > 0$ we have $e_u = \big(\mathbb{E}_u\langle\Delta_u, f^M_u\rangle\big)^2 / \mathbb{E}_u\lVert f^M_u\rVert^2$, and
+by the Cauchy-Schwarz inequality in $L^2(\mu)$,
+$\big(\mathbb{E}_u\langle\Delta_u, f^M_u\rangle\big)^2 \le \mathbb{E}_u\lVert\Delta_u\rVert^2\,\mathbb{E}_u\lVert f^M_u\rVert^2$,
+so $e_u \le d_u$, with equality exactly when $\Delta_u = t\, f^M_u$ almost surely for one constant $t$.
+Then $f^F_u = (1 + t) f^M_u$ and $c_u = 1 + t$, so equality with $c_u > 0$ is $f^F_u = c\, f^M_u$ almost surely for one
+$c > 0$. If $c_u \le 0$ then $e_u = 0 < d_u$, since $d_u = 0$ would give $c_u = 1$; and $u$ is not retained as a rescaling.
+Because $D$ is finite and $\mu$ gives every input positive weight, almost surely means on every $p \in P_u$,
+which is Definition~\ref{def:retained} under the scaling equivalence.
+
+Conversely, a retained $u$ has $\Delta_u = (c - 1) f^M_u$ and $c_u = c > 0$, so
+$e_u = d_u$. Since $e_u \le d_u$ for every $u$, the two sums over $K$ are equal exactly when $e_u = d_u$ for every
+$u \in K$, that is when $R_{\sim_{\text{scale}}} = K$; the convention covers every $d_u = 0$, and $K$ empty, where $R_{\sim_{\text{scale}}} = K$ as well.
+\end{proof}
+
+\paragraph{Measurement.} $D$ is 512 windows of eight tokens from each task's data, with $\mu$ uniform over them.
+A variable is necessary when, for some sampled input pair, setting it to its value on the other input changes $F$'s
+top token at the read position. $K$ is found from 256 sampled pairs, so it is a subset of the necessary set; the
+expectation over $D$ and the parent values are sampled too. A variable's value is what it writes, summed over the
+window's positions, and its parents are the input of its weight matrix or module in $F$'s run. So $f^M_u$ and $f^F_u$
+apply $M$'s and $F$'s weights to the same input. Remainders are tested and scored like the other variables.
+
+\subsection[Variants tried]{Variants tried}\label{sec:app_wordings}
+
+\paragraph{Comparing whole mechanisms reads near 1 for any small change.} One variant scores how close $F$'s whole
+mechanism, rather than its change, is to one positive multiple of $M$'s. Like $\rho$, it equals 1 exactly when
+$R_{\sim_{\text{scale}}} = K$. But its shortfall from 1 is at most the squared size of the change at $u$ relative to
+what $u$ writes, so any small change reads near 1. An unweighted squared-cosine form reads 0.906 on the lookup spread
+thinly across layer 0, where $\rho$ reads 0.019. It reads 0.98 or more on every trained fine-tune and random change at
+VPD. With one variable per neuron it reads 0.999 or more on every trained fine-tune, including those built new: this
+is how a featurisation of single neurons can make almost every fine-tune read as reuse
+(Section~\ref{sec:definition}). $\rho$ instead allows each variable one gain, and reads trained fine-tunes low at
+top-activating neurons.
+
+\paragraph{Dropping the retention condition fails its own control.} Without retention, the reading would be the share of
+$F$'s necessary variables that are also necessary for $M$, each weighted by how often it flips $F$'s answer. The
+doubled and tenfold edits, pure rescalings that should read at least 0.98, read 0.85: no higher than a new edit or a
+random change.
+
+\paragraph{Allowing rotations does not separate trained from random changes.} To allow rotations, we read the share
+of a variable's write change that leaves its own write space but lands in what $M$'s other necessary variables at the
+same site already write. We read it for the 1\% most necessary changed variables, against the share a random direction
+would give. At VPD the three built reuse edits read 0.52 to 0.71, against a null of at most 0.03. But every trained
+fine-tune sits on its null, as random changes do. At neurons and heads the null is about 0.7, too high to see rotation.
+
+\subsection[Readings on the 67M]{Readings on the 67M}\label{sec:app_built}
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+built edit & by construction & VPD & neurons & SAE \\
+\midrule
+do-nothing (no change) & reuse & 1 & 1 & 1 \\
+copy neurons doubled & reuse & 0.76 & 1.00 & 0.97 \\
+copy neurons multiplied by ten & reuse & 0.76 & 1.00 & 0.94 \\
+copy neurons zeroed, later MLPs retrained & reuse & 0.62 & 0.048 & 0.127 \\
+lookup in eight quiet layer-0 neurons & new & 0.013 & 0.005 & 0.003 \\
+lookup spread thinly across layer 0 & new & 0.019 & 0.015 & 0.011 \\
+random change, matched norm & floor & 0.011 & 0.009 & 0.014 \\
+random change, matched KL & floor & 0.011 & 0.017 & 0.023 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{The rescale rate $\rho$ on the built edits} of Appendix~\ref{sec:app_pairs}, over the
+necessary set $K$. The two random rows are two shared draws, matched in norm or in KL to the lookup in eight neurons;
+Figure~\ref{fig:def_reading} also plots one random change matched to each edit.}
+\label{tab:built}
+\end{table}
+
+\paragraph{Built edits and trained fine-tunes.} Tables~\ref{tab:built} and~\ref{tab:trained} give $\rho$ on the built
+edits and on the trained fine-tunes. At SAE latents, read over every window position, the SAE's reconstruction error
+carries 0.78 of the rebuilt edit's change.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & VPD & neurons & SAE \\
+\midrule
+trained fine-tunes & 0.015-0.061 & 0.010-0.037 & 0.025-0.063 \\
+random change of matched size & 0.012-0.017 & 0.003-0.011 & 0.006-0.020 \\
+task mean above its random change & 0.003-0.045 & 0.007-0.025 & 0.014-0.049 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{$\rho$ on the 48 trained fine-tunes of Figure~\ref{fig:def_reading}}, one random change per
+fine-tune.}
+\label{tab:trained}
+\end{table}
+
+\paragraph{The reading can see a rescaling.}\label{sec:app_calibration} Rescale-only updates
+(Appendix~\ref{sec:app_baseline}) retain every mechanism by construction. On the 14 tasks where they reach the
+fine-tune's size of change, they read 0.79 to 0.98 at neurons and 0.47 to 0.92 at SAE latents. The full fine-tunes'
+task means on those tasks read at most 0.029 and 0.059. At VPD rescale-only updates read only 0.09 to 0.36, so there a
+low $\rho$ does not separate a rescaling from other change. The control rules out a broken reading, but not an
+equivalence of mechanism that is too strict. On a mix of the two updates, $\rho$ falls from the rescale-only reading to
+the full fine-tune's, and a value between them does not give the share of the change that is a rescaling.
+
+\paragraph{The proxies do not track $\rho$.}\label{sec:app_proxies_rho} Ranked by task means on the 16 known-answer
+tasks, the rewiring score's rank correlation with $\rho$ is $-0.15$ to $-0.25$ across the three featurisations.
+Steering reads $-0.03$ to 0.10, and effective rank, which should fall as $\rho$ rises, $-0.10$ to 0.03.
+
+\subsection[The induction head]{The induction head}\label{sec:example}
+
+We switch off head 4 of layer 2, the base model's strongest induction head, in Section~\ref{sec:res_copy}, and the three
+strongest induction heads in Figure~\ref{fig:prior_mechanism}. As a control, three random heads switched off remove at most
+0.12 of a copy fine-tune's gain and 0.16 of a cipher's (means of three seeds, tasks of Figure~\ref{fig:prior_mechanism}).
+
+$\rho$ reads copy, built to reuse, as low as lookup. Two candidate causes are ruled out. The necessary set is not the
+cause: it holds most of the subcomponents that carry the head's weights, and $\rho$ over it is within 0.004 of $\rho$
+over every changed variable. Nor is the mix of inputs: on the 206 windows whose answer is a copy, copy's $\rho$ stays
+at 0.98 of lookup's. Four measured causes remain.
+\begin{itemize}
+\item \emph{VPD has no variable for a head.} The head's weights are spread over many subcomponents; the median one
+carries 0.115 of them. Doubling the head's value or output weights reads 0.19 to 0.20 at VPD, against 1.0 with one
+variable per head.
+\item \emph{$\rho$ compares mechanisms on the same input}, so a change in where a head attends is never a rescaling:
+doubling its query weights reads 0.04 even with the head as one variable.
+\item \emph{Trained updates turn writes rather than scale them}: the copy fine-tunes read 0.036 to 0.040 at VPD,
+a fifth of the doubled head's 0.19 to 0.20.
+\item \emph{Weighting by change lets the largest changes decide.} At top-activating neurons the four MLP
+remainders carry 65 to 69\% of the write change, the induction head under 1\%.
+\end{itemize}

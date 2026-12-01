@@ -1,0 +1,84 @@
+\section[Realistic fine-tunes]{Realistic fine-tunes}\label{sec:app_more}\label{sec:app_real_text}\label{sec:app_realistic}
+
+\subsection[Tasks and raters]{Tasks and raters}\label{sec:app_raters}
+
+We fine-tuned the 67M on eighteen ordinary tasks (Table~\ref{tab:realistic}), three seeds each, with one recipe
+(Table~\ref{tab:hyper}). Text tasks train on every next token; the label, question and summary tasks train on the
+answer alone. Every task is read at matched output change: the save at which its next-token distribution on 64 Pile
+validation rows has moved from the base model's by a KL of 0.181 nats per token, within 10\%, with a held-out gain
+above the task's noise floor. To reach such a save, some tasks trained to 1,200 steps and British spelling to 2,400,
+saving every 50 steps.
+
+Twelve tasks are read, all drawn in Figure~\ref{fig:realistic}; Table~\ref{tab:realistic} gives why the other six are
+not. Sentiment and one Spanish seed are read at the first later save that gains the one log-odds the shares need. On
+the two label tasks, the readings and the prior are a label-logit difference rather than the answer's log-odds, so the
+prior's $\tau$ below leaves them out.
+
+\begin{table}[!htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.1}
+\caption{\textbf{The eighteen realistic tasks.} Tiers from the two blind raters (R expected reuse, M middle, N
+new). Wikipedia is the 2023-11-01 dump in each language; the matched KL is 0.181 nats per token.}
+\label{tab:realistic}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+task & data & Claude & GPT & read \\
+\midrule
+Pile & held-out Pile text & R & R & no: held-out gain under the floor \\
+Code & Pile code files & R & R & no: held-out gain under the floor \\
+English Wikipedia & Wikipedia (en) & R & R & no: held-out gain under the floor \\
+British spelling & Pile text, American spellings rewritten & M & R & yes, after 1,500 to 1,750 steps \\
+arXiv abstracts & arXiv abstracts 2021~\citep{arxivabstracts2021} & R & R & no: gain under one log-odds \\
+Lowercase & lowercased Pile text & R & R & yes \\
+Topic label & AG News~\citep{zhang2015character}, sports or business & R & M & no: one seed skips the KL \\
+Article-category label & DBpedia-14~\citep{zhang2015character}, animal or plant & R & M & yes \\
+Sentiment label & SST-2~\citep{socher2013recursive} & M & M & yes, at a later save \\
+French & Wikipedia (fr) & M & M & yes \\
+Spanish & Wikipedia (es) & M & M & yes (one seed at a later save) \\
+German & Wikipedia (de) & M & M & no: gain under one log-odds \\
+Entity-type label & CoNLL-2003~\citep{tjongkimsang2003conll} & M & M & yes \\
+News summary & CNN/DailyMail 3.0.0~\citep{hermann2015teaching,see2017get}, first highlight & M & N & yes \\
+Extractive QA & SQuAD v1.1~\citep{rajpurkar2016squad} & N & M & yes \\
+Swahili & Wikipedia (sw) & N & N & yes \\
+Tagalog & Wikipedia (tl) & N & N & yes \\
+Yoruba & Wikipedia (yo) & N & N & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Raters.} The two raters were fresh agents with no tools, one Claude Opus model and one GPT model
+(GPT-6.2 Sol). Each saw the base-model paragraph and instruction below and the eighteen tasks of
+Table~\ref{tab:realistic} as one-line descriptions.
+
+\begin{quote}\small
+Base model: a small GPT-style language model with 67M parameters, pretrained only on the Pile (English web text,
+books, Wikipedia, papers, code and more). It has no instruction tuning.
+
+Each task below is a short fine-tune of that base model (a few hundred steps of plain supervised training on the
+task's data, stopped at a small, matched amount of change in the model's output distribution). Rank the tasks with ties, an uncertainty and a written reason, from ``expected reuse'' (the base model already
+does most of this and the fine-tune strengthens it) through ``middle'' to ``new'' (the base cannot do it and the
+fine-tune must build it).
+\end{quote}
+Each rater answered with one table giving each task's rank, tier, confidence and a short reason;
+Table~\ref{tab:realistic} gives the tiers verbatim. A task's tier is the mean of the two raters' codes (reuse 3, middle
+2, new 1).
+
+\paragraph{The raters never swap reuse and new on known tasks.} The same two raters sorted the 16 known-answer tasks, described only by what
+their data look like, with three real examples each. No task built new was rated reuse and no task built to
+reuse was rated new; one text cipher built new and the three copy-key tasks built to reuse were rated middle.
+
+\subsection[Further results]{Further results}
+
+\paragraph{The base model's prior.} The prior, a confound rather than a proxy, reads $\tau = 0.39$ against the tiers
+on the ten tasks whose prior is the answer's log-odds, with an exact one-sided permutation $p$ of 0.085.
+
+\paragraph{The rescale rate orders the tiers no better than random changes.} $\rho$ falls as the raters' tier moves
+from new to reuse, but random changes of the same size show most of this reversal
+(Figure~\ref{fig:rescale_realistic}). Against the tiers, the trained fine-tunes read $\tau = -0.65$ and their random
+changes $-0.45$. The gap of 0.20 is under the bar of 0.24 we filed for it. Holding the random reading fixed, the
+trained reading's partial correlation with the tiers is $-0.60$. The random trend comes mostly from Tagalog, at the new
+end of the tiers, whose random changes read among the panel's highest; without Tagalog the random $\tau$ is $-0.36$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/rescale_realistic.pdf}
+\caption{\textbf{On realistic fine-tunes, the rescale rate reverses the expected trend.} $\rho_{VPD}$ on the twelve realistic fine-tunes read against the raters' tier, for the trained fine-tunes and for random changes of the same size; dot: mean of three seeds or draws, bar: their range. The random changes show most of the trend. Sentiment and one Spanish seed are read at the first save after the KL match that gains one log-odds.}
+\label{fig:rescale_realistic}
+\end{figure}

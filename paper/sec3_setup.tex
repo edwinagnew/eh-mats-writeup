@@ -1,0 +1,41 @@
+\section[Set-up]{Set-up}\label{sec:setup}
+
+\paragraph{Model.} Most experiments use Goodfire's 67M-parameter, four-layer model trained on the Pile, because it has
+a released parameter decomposition \citep{bushnaq2026vpd}. Section~\ref{sec:res_qwen} tests the three proxies on the larger Qwen3-1.7B model, which also has a VPD (Appendix~\ref{sec:qwen}).
+
+\paragraph{Featurisations.} We plug three featurisations into our definition of reuse:
+
+\begin{itemize}
+  \item \emph{SAE latents.} We train BatchTopK SAEs \citep{bussmann2024batchtopk} on the base model's activations. This is already a featurisation in the sense of Section~\ref{sec:definition}: a latent's value in $F$ is the base model's encoder applied to $F$'s activation, and the remainder is the reconstruction error.
+    \item \emph{VPD subcomponents.} VPD decomposes the
+24 weight matrices into 38,912 rank-one subcomponents in all, each matrix a sum of its subcomponents plus a
+remainder. This gives a featurisation of $M$ with one variable per subcomponent $c$: its output $u_cv_c^T a$ on activation input $a$, where $u_c$ and $v_c$ are its write and read vectors. The variables are fixed from $M$, so $F$ only changes how each is computed. We assign $F$'s weight change to the subcomponents by the smallest first-order change to them that explains the weight difference (Appendix~\ref{sec:app_carrying}). Putting the whole update into the remainder instead would leave every subcomponent unchanged, and the featurisation could not explain $F$'s mechanisms.
+  \item \emph{Top-activating neurons.} This featurisation's variables are the 3,072 MLP neurons and six attention heads of each layer, following work in interpretability that suggests single neurons can be interpretable units in their own right \citep{cammarata2026clean,goodfire2026neurons,shone2026neuronstheory}. A neuron's value is its activation when that is above the neuron's 97th percentile on the base model, and $0$ otherwise. A remainder variable at each layer recovers the missing MLP activations.
+\end{itemize}
+
+\paragraph{Measuring the rescale rate.}
+We compute the rescale rate $\rho$ (Definition~\ref{def:approx}) at each featurisation, with $\mu$ uniform over $D$, summing each variable's write over every token position before the rescaling is fitted, so each variable has one scale factor. We estimate the necessary set $K$ by single-variable interchange over 256 sampled input pairs, so a variable that no sampled pair shows to be necessary is left out of $K$.
+
+\paragraph{Proxy measurements.}
+The rescale rate is expensive to compute, so we also measure three cheap quantities of an update. A fine-tune's \emph{gain} is its improvement in the log-odds of the trained answer over the base model. We score these proxies against fine-tunes whose answer is known by construction (below), then compare them with reliance, the share of the gain lost when $K$ is switched off (Section~\ref{sec:res_reliance}), and with the rescale rate:
+\begin{itemize}
+  \item \emph{Steering share} (based on \citet{turner2023}, \citet{rimsky2024} and \citet{venhoff2025base}): the share of the fine-tune's gain recovered by adding the fine-tune's mean activation change to the base model at a single block.
+\item \emph{Effective rank} of the weight update.
+\item \emph{Rewiring score}: given a VPD, the share of the gain that the base model's subcomponents recover when VPD's causal-importance function, applied to the fine-tune's activations, switches them on and off. That function was trained on the base model, so it should know which subcomponents to switch on for a mechanism the base model already has, but not for a new one.
+\end{itemize}
+Appendix~\ref{sec:app_baseline} defines these in detail, along with six further proxies that proved less effective.
+
+\paragraph{Controls.}
+We compare our measurements with controls and with published model-diffing tools. Our main controls are random changes, which give each weight matrix a Gaussian direction at the fine-tune's norm for that matrix, and checks for the base model's prior as a confound (full list in Appendix~\ref{sec:controls}).
+
+\paragraph{Fine-tunes with a known answer.} To validate the definition's implementation and assess the proxies, we test against fine-tunes built explicitly to reuse or create mechanisms:
+
+\begin{itemize}
+  \item \emph{Built edits}: we edit the base model's weights by hand, so reuse is known by construction. Built as reuse: eight copy neurons' output weights multiplied by 2 or 10, or zeroed with the later MLPs retrained to restore copying. Built as new: a lookup table inserted by hand into layer 0.
+  \item \emph{Known-answer tasks}: we fine-tune the base model on 16 tasks, eight built to reuse what it already does and eight built to need something new. Fourteen of these are cued tasks, fine-tunes on windows ``\ldots\ C K V'', with C a fixed cue, K a key and V the answer. In
+        \emph{copy}, V repeats an earlier token, which the base model's induction heads already half-predict; in
+        \emph{cipher}, V is a random word per key, which it does not predict; between them sit tasks whose answer the
+        base model finds more or less likely. The other two tasks continue pre-training on Pile text, modified to be entirely in lowercase (reuse) or with 50 word tokens permuted (new). Table~\ref{tab:pairs} gives full details. The labels reuse and new come from how each task was designed, not some independent mechanistic test.
+\end{itemize}
+
+\paragraph{Fine-tunes without a known answer.} We then test the rescale rate and the proxies on more realistic fine-tunes, to see whether they agree with intuitive expectations and with each other.  We fine-tune the 67M model on twelve ordinary language tasks (text labels, question answering, summaries, other languages; Appendix~\ref{sec:app_realistic}). Two blind LLM raters sorted these tasks into tiers, from ``reuses what the base model can do'' to ``needs something new'' (Appendix~\ref{sec:app_real_text}). We report Kendall's $\tau$ between each measure and the tier.

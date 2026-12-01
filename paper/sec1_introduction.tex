@@ -1,0 +1,52 @@
+\section{Introduction}\label{sec:intro}
+
+An increasing share of frontier model training compute is dedicated to post-training, especially reinforcement learning (RL) \citep{miller2026posttraining}. Yet there is surprisingly little agreement about what exactly post-training does to a model. On the one hand, it has driven dramatic improvements in reasoning capabilities \citep{deepseek2025r1,shao2024deepseekmath,liu2025prorl}. On the other hand, many have argued that post-training does not teach a model anything new \citep{zhou2023lima,lin2024urial,jain2023,yue2025}. What, then, is post-training doing?
+
+The most popular response is that post-training creates nothing new in the model, but \emph{elicits} latent capabilities already present in the base model. For example, the persona selection model of \citet{marks2026persona} holds that pre-training teaches a model to simulate the many personas of its training data, and post-training refines one of them, the Assistant. Similarly, the Superficial Alignment Hypothesis of \citet{zhou2023lima} holds that a model's knowledge and capabilities are learnt almost entirely in pre-training, and post-training only selects the formats it uses with users. These views, and many more, share one form\footnote{The term `elicitation' follows \citet{lambert2025elicitation}.}:
+\begin{quote}
+\textbf{Elicitation Hypothesis.} \emph{Pre-training creates mechanisms; post-training elicits them.}
+\end{quote}
+
+This hypothesis has significant downstream applications. Several approaches to alignment rely on the Elicitation Hypothesis, and each would be less reliable if post-training could build new mechanisms. Persona vectors steer along directions taken from the model before fine-tuning \citep{chen2025personavectors}, weak-to-strong generalisation hopes that weak labels elicit a strong model's latent capabilities \citep{burns2023weak}, and alignment pretraining instils safety priors that post-training should not override \citep{tice2026alignment} (Section~\ref{sec:related}).
+
+\subsection{The hypothesis cannot yet be tested}\label{sec:why_mech}
+
+Widely held as it is, the Elicitation Hypothesis cannot yet be tested, because neither ``mechanism'' nor ``elicit'' is pinned down. The views above phrase it in terms of personas or of knowledge and capabilities, and further work in terms of directions, features or reasoning patterns (Section~\ref{sec:related}). Each framing counts its own kind of observation as evidence, leading to a fragmented picture.
+
+Most of the evidence for the hypothesis is behavioural, and behaviour can mislead. Different mechanisms can produce the same behaviour and generalise differently, such as after LoRA and full fine-tuning \citep{shuttleworth2024lora}. Since post-training always changes behaviour in some way, what matters is how the change generalises \citep{lehalleur2025you}. Behaviour can also misrepresent what the weights contain: some unlearning methods leave knowledge recoverable from the weights after prompting can no longer reach it \citep{deeb2024unlearning}, and DPO has been found to bypass rather than remove the weights behind toxic outputs \citep{lee2024dpo}. Structure in the weights, that is, mechanisms, is a more reliable record of what a model has learnt or unlearnt.
+
+Meanwhile, the existing mechanistic evidence finds examples of reuse, but neither defines what a new mechanism would look like nor tests whether its methods could detect one. \citet{jain2023} treat a capability as already present when pruning or a small amount of reverse fine-tuning recovers it. \citet{prakash2024} find that a fine-tune tracks entities with largely the same circuit as its base model, which shows the base circuit is still used, but not whether its parts still compute what they did. More generally, mechanistic measures of elicitation typically compare a fine-tune against the base model or random directions \citep{chhabra2025neuroplasticity,shone2026neuronsapps}, but not against fine-tunes known to build something new. Until such methods are shown able to detect a new mechanism, even in principle, the Elicitation Hypothesis is not falsifiable.
+
+\subsection{We formalise the Elicitation Hypothesis}
+
+We make the Elicitation Hypothesis precise with a mechanistic definition of reuse, following earlier work that grounds elicitation in mechanisms \citep{prakash2024,jain2023,venhoff2025base}. We write it in the language of causal abstraction \citep{geiger2021causal,geiger2025}, relative to two choices: a featurisation fixed from the base model and an equivalence of mechanism that says when two mechanisms are the same. Given both, we define:
+\begin{quote}
+\textbf{Reuse.} \emph{A fine-tune $F$ reuses the base model $M$, for a behaviour, to the extent that the variables necessary for $F$'s behaviour are still computed by $M$'s mechanisms.}
+\end{quote}
+A reused variable thus meets two conditions. It is \emph{necessary}: intervening on it changes $F$'s behaviour. It is \emph{retained}: $F$ still computes it with $M$'s mechanism, up to the equivalence of mechanism. A toy example is depicted in Figure~\ref{fig:definition}.
+
+\subsection{Necessity is easy to measure, retention is hard}
+
+We test the definition on a 67M model, where we can build updates whose answer is known (Section~\ref{sec:setup}). To measure retention we take equivalence of mechanism to be a positive rescaling, and score each update by its \emph{rescale rate}: the share of the change to its necessary variables that rescales the base model's mechanisms. On edits built by hand, the definition gives the right answer (Section~\ref{sec:res_definition}).
+
+On trained fine-tunes, necessity holds but the necessary set does not tell reuse from new, and retention reads low (Section~\ref{sec:res_trained}). Switching off the necessary variables removes most of the fine-tune's gain on tasks built to reuse. But on average over tasks, fine-tunes built to be new and even random changes of the same size depend on about as many or more of the base model's variables, so on our tasks how many variables a fine-tune needs is not sufficient to detect reuse. The rescale rate reads every fine-tune barely above a random change. Therefore, either too little of what the fine-tunes change is a rescaling of the base model's mechanisms, or rescaling is too strict an equivalence of mechanism.
+
+Because the definition is expensive to compute, we also test three cheap proxies for it on the known-answer tasks. The best of them, the rewiring score, separates these tasks better than the published model-diffing tools we tested (Section~\ref{sec:res_tools}). But it tracks necessity, not retention: it follows how much of the fine-tune's gain is lost when the necessary variables are switched off, and that only partly separates reuse from new (Section~\ref{sec:res_reliance}). On twelve realistic fine-tunes, no proxy ranks the tasks better than chance (Section~\ref{sec:res_beyond}), and on Qwen3-1.7B the proxies are inconclusive (Section~\ref{sec:res_qwen}).
+
+\begin{figure}[t]
+	\centering
+	\includegraphics{figures/fig1_definition_rho}
+
+		\caption{
+			Reuse on a toy graph.
+			(a) The base model, featurised by $\tau$: each node is a variable, its shape the variable's mechanism; input and output variables in white.
+			(b) The fine-tune under the same $\tau$: the same variables, with some mechanisms changed.
+			(c) The necessary variables: interchanging any of them changes $F$'s output.
+			(d) A necessary variable is reused if $F$ still computes it with $M$'s mechanism (same shape).
+			(e) The rescale rate $\rho$: $M$'s mechanism (orange) laid over $F$'s (blue). Plain blue is the part of the change that rescales $M$'s mechanism, red hatching the residual; $\rho$ is the blue share of the two, and an unchanged variable adds nothing.
+		}
+
+		\label{fig:definition}
+
+\end{figure}
+

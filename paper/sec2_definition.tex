@@ -1,0 +1,93 @@
+\section{What should ``reuse'' mean?}\label{sec:definition}
+
+Our definition makes precise what it means, in the Elicitation Hypothesis, to ``elicit existing mechanisms'', while staying as agnostic as possible about what a mechanism is, because interpretability has no consensus on it.\footnote{Our naming convention is that we use \emph{elicitation} for the general phenomenon, reuse for the quantity we define to represent it mechanistically, and
+proxies for cheaper techniques intended to measure it (Section~\ref{sec:setup}).}
+We draw heavily on the causal abstraction framework of \citet{geiger2025}. A general notion of mechanism needs fewer assumptions to state than more idiosyncratic concepts such as personas or semantic bases, so the same definition can be read at SAE latents, neurons, attention heads or the subcomponents of a parameter decomposition. This flexibility has a cost: mechanistic explanations of one network need not be unique \citep{meloux2025identifiable}. It also has an advantage: the definition should outlast the rise and fall of any particular conception of what a neural network's ``true'' units of computation are \citep{sharkey2025open}. We illustrate the definition on a toy graph (Figure~\ref{fig:definition}).
+
+Reuse depends on the chosen featurisation, and on a chosen equivalence of mechanism (Section~\ref{sec:def_formal}). To
+see why the featurisation matters, consider abstracting the entire neural network into a single variable for the whole hidden computation. Then almost any new behaviour would count as a new mechanism. On the other hand, with one variable per neuron, almost every fine-tune counts as reuse when whole mechanisms, rather than their changes, are compared (Appendix~\ref{sec:app_wordings}).
+
+\subsection{Abstract formulation}\label{sec:def_formal}
+
+\paragraph{Base and fine-tuned models differ only in their mechanisms.} Following \citet{geiger2025}, we view the base model $M$ and its fine-tune $F$
+as deterministic causal models \citep[Def.~5]{geiger2025} that share their variables and differ only in their mechanisms. Because they share an architecture, they share one
+signature $\Sigma$ \citep[Def.~2]{geiger2025}, with variables $V$ (input variables $X_{\mathrm{In}}$, activations, output variables $X_{\mathrm{Out}}$, and the same value sets). Their mechanisms, $\{f^M_X\}_{X \in V}$ and $\{f^F_X\}_{X \in V}$, differ only through their weights.
+
+\paragraph{One featurisation, fixed from $M$, describes both models.}
+Since we are interested in how $M$'s mechanisms work inside $F$, we describe both models with a single featurisation fixed from $M$; a separate featurisation trained on $F$ would give no \emph{a priori} way to relate the variables of the two models. A featurisation describes a network's activations using a different set of variables $\Sigma^*$, such as the latents of a sparse autoencoder (SAE) \citep{bricken2023monosemanticity,cunningham2023sparse} or the subcomponents of an adversarial parameter decomposition (VPD) \citep{bushnaq2026vpd}. Following \citet[\S3.6]{geiger2025}, we formalise such featurisations as bijective translations, where $\tau: \Val_V \to \Val_{V^*}$ is an encoder from settings of $\Sigma$ to the settings of $\Sigma^*$. We also require $\tau$ to be the identity on inputs and outputs. The intermediate variables $U$, with $V^* = X_{\mathrm{In}} \cup U \cup X_{\mathrm{Out}}$, include remainder variables, one per site, that hold whatever the featurisation does not reconstruct, so that the reconstruction is exact and $\tau$ is invertible.
+Applying the construction of \citet[Def.~28]{geiger2025} yields two \emph{featurised models},
+\[
+M_\tau = \tau(M), \qquad F_\tau = \tau(F),
+\]
+on the single signature $\Sigma^*$, whose mechanisms for each $u \in U$ are
+\[
+f^M_u(v^*) := \mathrm{Proj}_u\, \tau\big(f^M_V(\tau^{-1}(v^*))\big), \qquad
+f^F_u(v^*) := \mathrm{Proj}_u\, \tau\big(f^F_V(\tau^{-1}(v^*))\big)
+\]
+where $\mathrm{Proj}_u$ keeps only the value of $u$ from a setting of all the variables $V^*$.
+
+$M_\tau$ and $F_\tau$ have the same variables and differ only in how each variable is computed, with embedding and unembedding staying fixed. With an SAE, for instance, the value of a latent in $F_\tau$ is the encoder trained on
+$M$ applied to $F$'s activation, with the remainder adding whatever the SAE fails to reconstruct of $F$'s activations. 
+
+To compare $f^M_u$ and $f^F_u$, we treat both as functions of the union of $u$'s parent sets in the two models, written $\mathrm{Pa}(u)$. A mechanism reads only the values of its variable's parents \citep[Remark~6]{geiger2025}, but $u$'s parents in
+$M_\tau$ and in $F_\tau$ can differ, since the fine-tune can make $u$ depend on a variable it ignored before.
+
+\paragraph{Reuse is relative to a chosen equivalence of mechanism.} Comparing $f^M_u$ with $f^F_u$ needs an equivalence of mechanism, which may depend on the choice of featurisation. For each variable $u$ and choice of parent settings $P \subseteq \Val_{\mathrm{Pa}(u)}$, an \emph{equivalence of mechanism} $\sim$ is an equivalence relation of functions $P \to \Val_u$ that applies to every variable in $U$, including remainder variables. For mechanisms to be able to change, $\sim$ must be non-trivial.
+
+The main equivalence relation we study in this paper is positive rescaling:
+$$ g \sim_{\text{scale}}  h \iff \exists c > 0, g(p) = c h(p), \forall p \in P$$
+
+$\sim_{\text{scale}}$ is compatible with all three featurisations we study (Section~\ref{sec:setup}), but it has two limits. Not every kind of variable can be scaled this way, manifold features for example \citep{modell2025origins}. And equality up to a single scalar may be too strict an equivalence for trained fine-tunes (Section~\ref{sec:discussion}). Our definition of reuse therefore stays compatible with other choices of $\sim$, rather than committing to one interpretation of when mechanisms are the same.
+
+\paragraph{Behaviour.} A behaviour is a partial function
+$B : \Val_{X_{\mathrm{In}}} \rightharpoonup \Val_{X_{\mathrm{Out}}}$ from inputs to designated outputs
+\citep[\S3.5.2]{geiger2025}. We call the domain of $B$ the dataset $D$.
+
+\paragraph{Settings.} For an input $x \in D$, let $p_u(x)$ be the setting of $\mathrm{Pa}(u)$ in the forward pass of $F_\tau$ on $x$, and $P_u = \{p_u(x) : x \in D\}$.
+
+\begin{definition}[Retained]\label{def:retained}
+A variable $u \in U$ is \emph{retained} when $f^F_u \sim f^M_u$ on $P_u$.
+\end{definition}
+
+\begin{definition}[Necessary]\label{def:necessary}
+For $x \in D$, let $u(x)$ be the value of $u$ in the forward pass of $F_\tau$ on $x$, and $F_\tau^{u \leftarrow v}(x)$ the
+designated output of $F_\tau$ on $x$ under the intervention $u \leftarrow v$ \citep[Def.~9]{geiger2025}. The
+\emph{necessary} set is the set of variables on which some single-variable interchange intervention
+\citep[Def.~44]{geiger2025} between inputs of $D$ changes the behaviour:
+\[
+  K = \big\{\, u \in U \;:\; F_\tau^{\,u \leftarrow u(x')}(x) \neq F_\tau(x) \text{ for some } x, x' \in D \,\big\}.
+\]
+
+\end{definition}
+
+\begin{definition}[Reuse]\label{def:reuse}
+The \emph{reused} variables are the necessary variables that are retained:
+\[
+  R_\sim = \{u \in K : f^F_u \sim f^M_u \text{ on } P_u\}
+\]
+The remaining variables, $K \setminus R_\sim$, are the \emph{new} variables. Every variable exists in both $M_\tau$ and $F_\tau$, since $\tau$ is fixed from $M$; so ``new'' says that $F$ computes a necessary variable by a different mechanism (relative to $\sim$).
+\end{definition}
+
+Reuse therefore has two conditions: \emph{necessity} (Definition~\ref{def:necessary}) says which variables the behaviour relies on, and \emph{retention} (Definition~\ref{def:retained}) says whether each still has the base model's mechanism.\footnote{Our definitions build on, but differ from, interchange interventions \citep[Def.~44]{geiger2025}: those transplant values, whereas we compare mechanisms on the same inputs. Comparing values would classify almost all fine-tunes as new, since the values of the necessary variables must differ somewhere to produce the new behaviour.}
+
+\paragraph{Trained fine-tunes are unlikely to rescale exactly, so we measure the share of their change that is a rescaling.}
+Since trained fine-tunes are unlikely to rescale every necessary variable exactly, we measure instead the share of $F$'s change to the necessary variables that rescales $M$'s mechanisms. Along with $B$, we fix a distribution $\mu$ on $D$ that gives every input positive weight (as declaring the points of variation does for an approximate transformation, \citealp[Def.~41]{geiger2025}), and write $\mathbb{E}_u$ for the average over the settings $p = p_u(x)$, $x \sim \mu$. At each $u$, split
+$F$'s mechanism into the best rescaling of $M$'s and a residual:
+\[
+  f^F_u = c_u\, f^M_u + r_u, \qquad
+  c_u = \frac{\mathbb{E}_u\langle f^F_u(p), f^M_u(p)\rangle}{\mathbb{E}_u\lVert f^M_u(p)\rVert^2}.
+\]
+The fine-tune's change at $u$, $\Delta_u = f^F_u - f^M_u$, has size $d_u = \mathbb{E}_u\lVert\Delta_u(p)\rVert^2$, and the rescaling accounts for
+\[
+  e_u = (c_u - 1)^2\, \mathbb{E}_u\lVert f^M_u(p)\rVert^2
+\]
+of it when $c_u > 0$; otherwise $e_u = 0$. When $c_u > 0$, $d_u = e_u + \mathbb{E}_u\lVert r_u(p)\rVert^2$: the change is the rescaling plus the residual, and $u$ is
+retained exactly when the residual is zero.
+
+\begin{definition}[Rescale rate]\label{def:approx}
+\[
+  \rho \;=\; \frac{\sum_{u \in K} e_u}{\sum_{u \in K} d_u}, \qquad \rho = 1 \text{ when } d_u = 0 \text{ for every } u \in K.
+\]
+\end{definition}
+We call $\rho$ the \emph{rescale rate}: the share of the change on $K$ that rescales $M$'s mechanisms. Since $0 \le e_u \le d_u$, with $e_u = d_u$ exactly when $u$ is retained, $\rho$ lies in $[0, 1]$ and equals 1 exactly when $R_{\sim_{\text{scale}}} = K$, that is, when $f^F_u \sim_{\text{scale}} f^M_u$ for every $u \in K$.
+ Otherwise, each necessary variable is weighted by how much the fine-tune changed it, so a largely unchanged variable carries little weight. Appendix~\ref{sec:app_approx} gives the proof and a variant that compares whole mechanisms rather than changes.

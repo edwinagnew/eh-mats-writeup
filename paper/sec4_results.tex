@@ -1,0 +1,73 @@
+\section[Results]{Results}\label{sec:results}
+
+We first test the definition on the 67M model. The rescale rate $\rho$ separates edits built by hand, but on trained fine-tunes necessity holds, the necessary set does not tell reuse from new, and $\rho$ is low for every fine-tune (Section~\ref{sec:res_definition}). We then turn to cheap proxies on the same known-answer tasks. The rewiring score separates them best, better than the published model-diffing tools we ran, but its ranking of the tasks follows how much each fine-tune relies on the base model's variables, and we cannot show that it measures retention (Section~\ref{sec:res_prior}). Beyond these tasks, no proxy ranks realistic fine-tunes by the reuse tiers two LLM raters gave them better than chance, and on Qwen3-1.7B the proxies are inconclusive (Section~\ref{sec:res_beyond}).
+
+\subsection{The definition on the 67M model}\label{sec:res_definition}
+
+\paragraph{Edits built by hand.}
+The rescale rate $\rho$ (Definition~\ref{def:approx}) approximates reuse as the share of a fine-tune's change to its necessary variables that is a rescaling of the base model's mechanisms. On edits built by hand, it separates reuse from new at all three featurisations (left of each plot in Figure~\ref{fig:def_reading}). Even so, the weakest reuse edits score level with the largest random change of the same size (Appendix~\ref{sec:app_built}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.8\linewidth]{figures/definition.pdf}
+\caption{\textbf{Edits built to reuse score higher than edits built new; fine-tunes of both kinds score low.} Rescale rate $\rho$ (log scale) at three featurisations, for edits built by hand to reuse (blue) or to be new (orange), for fine-tunes of the known-answer tasks, and for random changes of the same size (grey). Left of each plot: the edits built by hand; right: the fine-tunes.}
+\label{fig:def_reading}
+\end{figure}
+
+\paragraph{Trained fine-tunes: necessity holds, but retention is low.}\label{sec:res_trained}
+Every trained fine-tune depends on many of the base model's variables, but so does a random change of the same size, so the size of $K$ does not automatically tell reuse from new on these tasks. On the twelve known-answer tasks with a random change, the necessary set $K$ holds 42-58\% of the VPD variables on tasks built to reuse, 31-82\% on tasks built new and 55-89\% for the random change. Neurons and SAE latents show the same pattern (Appendix~\ref{sec:app_necessity}). 
+
+Retention should tell the two kinds of task apart, but the rescale rate is low for every fine-tune. On the fine-tunes of the 16 known-answer tasks (Section~\ref{sec:setup}), every featurisation measures low $\rho$ on both sides (right of each plot in Figure~\ref{fig:def_reading}). Every task scores a little above a random change of the same size. The rescale rate can detect rescaling: updates that only rescale the base model's mechanisms score 0.79 to 0.98 at neurons and 0.47 to 0.92 at SAE latents, against at most 0.029 and 0.059 for the fine-tunes of the same tasks. At VPD they score only 0.09 to 0.36, so there a low $\rho$ does not tell a rescaling from other change (Appendix~\ref{sec:app_calibration}). At neurons and SAE latents, then, either little of what the fine-tunes change is a rescaling of the base model's mechanisms, or rescaling is too strict an equivalence of mechanism. The worked example below suggests the second is more likely.
+
+\paragraph{Worked example: induction head is not retained.}\label{sec:res_copy}
+On the copy tasks, one of the induction heads that copy previous tokens \citep{olsson2022context}, head 4 of layer 2, is necessary but not retained, though one would expect reuse. Switching it off removes a disproportionate share of the fine-tune's gain on copy tasks (Figure~\ref{fig:copy_head}a), and swapping its output changes the answer on about half the copy input pairs, yet only 10-14\% of its change is a positive rescaling (Figure~\ref{fig:copy_head}b). It still acts as an induction head under the test of \citet{olsson2022context}. This suggests that $\sim_{\text{scale}}$ may be too strict a requirement for retention (Appendix~\ref{sec:example}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.8\linewidth]{figures/copy_head.pdf}
+\caption{{\textbf{The necessary induction head is not merely rescaled.} (a) Share of the fine-tune's gain lost with head 4 of layer 2 switched off. (b) With the same attention head as a single variable, the share of input pairs whose answer flips when its output is swapped, against the share of its change that is a positive rescaling, for the fine-tunes of copy at a new cue (blue) and lookup (orange)}.}
+\label{fig:copy_head}
+\end{figure}
+
+\subsection{Cheap proxies on the known-answer tasks}\label{sec:res_prior}
+
+Of the three proxies of Section~\ref{sec:setup}, the rewiring score separates the tasks built to reuse from those built new, while the steering share and effective rank are far noisier (left three panels of Figure~\ref{fig:known}). Appendix~\ref{sec:app_known} tests six further proxies, based on neurons, update size and SAEs, and controls for confounds such as the base model's prior.
+
+\paragraph{Published model-diffing tools.}\label{sec:res_tools}
+None of the published model-diffing tools we ran on the 67M model outperforms the rewiring score on the known-answer tasks (right three panels of Figure~\ref{fig:known}). We used the authors' code or recipe where it was released (Table~\ref{tab:tools}). Among the measures we could compare on these tasks, only the rewiring score separates every reuse task from every new task; the other tools' reuse and new ranges overlap.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/known_tools.pdf}
+\caption{\textbf{The rewiring score best separates tasks built to reuse from tasks built new.} Left: the three proxies of Section~\ref{sec:setup}. Right: the three best published model-diffing tools we ran, head patching \citep{prakash2024}, the crosscoder's $d$, the share of the fine-tune's activation change on latents shared by both models, at 800M tokens \citep{minder2025overcoming} and reverse fine-tuning's steps to undo half the change \citep{jain2023}. Each row is one of the 16 tasks built to reuse (blue) or built new (orange); dot: mean of three seeds, bar: seed range; arrows point towards reuse. Head patching: seeds where it found no circuit are left out (all three on lowercase text).}
+\label{fig:known}\label{fig:tools_known}
+\end{figure}
+
+\paragraph{The rewiring score follows reliance.}\label{sec:res_reliance}
+The rewiring score ranks the tasks by how much a fine-tune relies on the base model's variables but we cannot show that it measures retention. We measure this reliance as the share of the fine-tune's gain lost when every variable of $K$ is switched off (Appendix~\ref{sec:app_reliance}). Reliance ranks the 16 tasks as the rewiring score does, with a Kendall's $\tau$ of 0.67 at VPD, 0.60 at neurons and 0.67 at SAE latents (Figure~\ref{fig:reliance}). The rescale rate ranks them differently: its $\tau$ with the rewiring score is $-0.15$ to $-0.25$ (Appendix~\ref{sec:app_proxies_rho}).
+
+Reliance also partly separates the two kinds of task. At neurons, tasks built to reuse lose 0.79 to 1.29 of their gain and tasks built new 0.10 to 1.01, the two text tasks aside; three tasks built new lie inside the reuse range. At VPD, however, switching off a random set of $K$'s size costs about as much of the gain and ranks the tasks almost as well ($\tau = 0.52$), so there reliance does not single out $K$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/reliance.pdf}
+\caption{\textbf{The share of the gain lost with the necessary set switched off ranks with the rewiring score.} Per known-answer task, the share of the fine-tune's gain lost when every variable of $K$ is switched off (set to its mean) in the fine-tune and in the base model, against the rewiring score of Figure~\ref{fig:known}; dot: mean of three seeds; bars: seed range on each axis. Crosses: a random set of $K$'s size, each seed's median of 20 draws, averaged over seeds. The two text tasks gain under 0.4 log-odds and are not drawn; $\tau$ is over all 16 tasks.}
+\label{fig:reliance}
+\end{figure}
+
+\subsection{Beyond the known-answer tasks}\label{sec:res_beyond}
+
+\paragraph{Realistic fine-tunes.}
+No proxy ranks the twelve realistic fine-tunes of Section~\ref{sec:setup} by the tier two LLM raters gave them beyond chance (Figure~\ref{fig:realistic}; raters in Appendix~\ref{sec:app_raters}). The rescale rate even falls as the tier moves from new to reuse, but random changes of the same size show most of this trend (Appendix~\ref{sec:app_realistic}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/realistic_mirror.pdf}
+\caption{\textbf{On realistic fine-tunes, the proxies do not clearly track the expected reuse given by two LLM raters.} The three proxies of Section~\ref{sec:setup} on the twelve realistic fine-tunes, against the raters' tier from new to reuse; dot: mean of three seeds, bar: seed range; $\tau$ is Kendall's rank correlation of the means with the tier.}
+\label{fig:realistic}
+\end{figure}
+
+\paragraph{Qwen3-1.7B.}\label{sec:res_qwen}
+On six fine-tuned tasks of Qwen3-1.7B, which also has a VPD, the three proxies are inconclusive (Figure~\ref{fig:qwen_share}). The rewiring score does not follow the built labels. The steering share follows them but has no random reference, and effective rank reverses its 67M direction (Appendix~\ref{sec:qwen}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/qwen_share.pdf}
+\caption{\textbf{Proxies inconclusive on Qwen3-1.7B.} The rewiring score, the steering share and the effective rank of the weight update on six Qwen3-1.7B fine-tunes: three tasks built to reuse and three built new.}
+\label{fig:qwen_share}
+\end{figure}
+\FloatBarrier

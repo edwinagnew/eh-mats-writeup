@@ -1,0 +1,155 @@
+\section[Proxies and published tools]{Proxies and published tools}\label{sec:shares}\label{sec:readings}\label{sec:app_baseline}\label{sec:baselines}\label{sec:neuron_readings}
+
+\subsection[The proxies]{The proxies}
+
+\paragraph{The rewiring score $\phi_\Gamma$.}
+The rewiring score is a proxy read on VPD. VPD's causal importance function $\Gamma$ was trained on the base model, so it should know which base subcomponents to switch on for a mechanism the base model already has, but not for a new one.
+
+Let $W_1 = W_0 + \delta W$ be the fine-tuned weights and $C_0$ the base model's VPD subcomponents. On a task, let
+$S_0$ and $S_1$ be the scores before and after fine-tuning, $G = S_1 - S_0$ the gain, and $a_0, a_1$ the activations.
+With $S_{00}$ and $S_{01}$ the scores of $C_0$ masked by $g_0 = \Gamma(a_0)$ and by $g_1 = \Gamma(a_1)$, the swap
+recovery is $\phi_\Gamma := (S_{01} - S_{00})/G$.
+
+The share measures how much of the fine-tune's gain comes from $\Gamma$ switching on existing subcomponents. At $\phi_\Gamma = 0$, switching subcomponents on differently gains nothing; at $\phi_\Gamma = 1$, the base subcomponents, switched by $\Gamma$ on the fine-tune's activations, recover the whole gain. Even then it does not show that the fine-tune computes the gain that way (Appendix~\ref{sec:app_proxies_rho}). The share usually lies between 0 and 1, but can exceed 1. It needs a VPD of the base model, but no update of the subcomponents and no retraining of the decomposition.
+
+\paragraph{Other proxies.} Unless stated, every proxy is read on the same rows as the rewiring score:
+held-out windows of each task's own data, in the log-odds of the trained answer at the answer position, on the same
+saved $\delta W$. The first two below are the other proxies of Section~\ref{sec:setup}; the other six are drawn in
+Figure~\ref{fig:known_appendix}.
+\begin{itemize}
+  \item \emph{Steering share}, after activation addition \citep{turner2023}, mean-difference vectors
+        \citep{rimsky2024} and \citet{venhoff2025base}: the share of the gain recovered by adding to the base model
+        the fine-tune's mean change in one block's input at the answer position, over its training windows and
+        pooled over keys. Block and strength are chosen per fine-tune on fitting windows; for copy at a new cue and
+        lookup, the vector is fit on half of the read windows and read on the other half.
+  \item \emph{Effective rank}: per matrix, the exponential of the entropy of the normalised singular values of
+        $\delta W$ \citep{roy2007}, averaged over matrices weighted by squared norm.
+  \item \emph{Neuron share} (our neuron-level form of CMAP \citep{prakash2024}): the share of the gain recovered by
+        patching the fine-tune's MLP firing at every neuron into the base model; the upstream form patches only the
+        part of the change that comes from earlier layers.
+  \item \emph{Neurons for half the gain}: how many of the top neurons by attribution patching
+        \citep{nanda2023attribution,syed2023} recover half of the upstream form's gain, in $\log_{10}$.
+  \item \emph{Top-neuron share}: the base model runs with each block's MLP firing kept only on its 64 most
+        strongly firing neurons; the share is the gain between choosing them from the fine-tuned and from the base
+        model's forward pass.
+  \item \emph{Update size}: $\lVert\delta W\rVert / \lVert W_0\rVert$ over the 24 decomposed matrices, in $\log_{10}$.
+  \item \emph{Error-term share} (ours, after the error nodes of \citet{marks2024sparse}): the share of the gain restored by patching only the fine-tune's SAE error terms, at all eight attention and MLP outputs at once.
+  \item \emph{Reconstruction gap} \citep{kissane2024transfer}: the explained variance, at every position, that the base model's 13 SAEs lose on the fine-tune, averaged over sites.
+\end{itemize}
+
+\paragraph{Rescale-only updates.} Rescale-only updates freeze the base model and train one multiplier on each neuron's and each head's output, with the fine-tune's data and loss. This is a form of IA$^3$ \citep{liu2022ia3}, which learns only such per-unit scaling vectors. Since it changes each unit's mechanism only by a gain, it bounds what strength alone can do.
+
+\subsection[Further results on the known-answer tasks]{Further results on the known-answer tasks}\label{sec:app_known}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/known_appendix.pdf}
+\caption{\textbf{Six further proxies, and the base model's prior.} On the 16 tasks of Figure~\ref{fig:known},
+drawn the same way: neuron patching (CMAP at neurons), the top-neuron share, the number of neurons needed for half the
+gain, the update's size, the error-term share and the reconstruction gap, and the base model's log-probability of the
+trained answer (a confound, not a proxy).}
+\label{fig:known_appendix}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prior_mech_2x2_cued.pdf}
+\caption{\textbf{The three proxies and the induction heads follow the mechanism more than the base model's prior.} Four
+tasks cross the prior (high, low) with the mechanism (blue: built on the base model's induction heads; orange: built on a new
+lookup). Three are tasks on 96 keys; the low-prior copy is a copy at a cue on 32 keys, read on its own windows, and its
+own check misses. Every update is scaled along its own direction to the copy task's
+size, so the cipher values differ from Figure~\ref{fig:known}'s; three seeds.}
+\label{fig:prior_mechanism}
+\end{figure}
+
+\paragraph{Mechanism against prior.}\label{sec:app_prior} The proxies follow the mechanism, but the prior still moves
+them a little. In a separate run of ten seeds per task, the copies and the prior-matched ciphers of
+Figure~\ref{fig:prior_mechanism} do not overlap on any of the three proxies (exact rank-sum test,
+$p = 1.1\times10^{-5}$). Within each mechanism, the prior moves the rewiring score and the steering share by 0.06 to 0.15.
+Effective rank gives the copies the higher rank, against the intuition that a new task needs more.
+
+\paragraph{Switching off the necessary set.}\label{sec:app_reliance} Reliance (Section~\ref{sec:res_reliance}) sets
+each variable of $K$, at every position, to its mean over the read inputs in that model's own run. The share of the
+gain lost is the fine-tune's drop in the trained answer's log-odds less the base model's, over the fine-tune's gain;
+it is not clipped.
+
+Three further readings limit what reliance shows. At VPD a random set of $K$'s size costs about as much of the gain
+(Figure~\ref{fig:reliance}), so there the read does not single out $K$. The share does not rise with the size of $K$
+(rank correlation $-0.38$ to $-0.42$) or with the base model's prior (0.08 to 0.15). On four tasks built new,
+switching off $K$ at neurons costs less of the gain than a random set of its size, and on three of them most of the
+gain survives. We had expected every fine-tune to lose about all of its gain: each variable in $K$ changes the output
+when swapped, yet most of the gain lies outside $K$.
+
+\paragraph{The size of the necessary set.}\label{sec:app_necessity} Figure~\ref{fig:necessity} draws the share of
+variables in $K$ at all three featurisations; Section~\ref{sec:res_trained} gives the VPD ranges. On the twelve tasks
+with a random change, $K$ holds 29-46\% of the neurons on tasks built to reuse, 32-52\% on tasks built new and
+43-63\% for the random change. At SAE latents the shares are 2.6-4.4\%, 3.0-5.9\% and 4.4-7.1\%. These ranges
+hold on task means only: in single seeds the random change's $K$ is the smaller in 9 of 36 states at VPD, 4 of 36 at
+neurons and 8 of 36 at SAE latents.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/necessity.pdf}
+\caption{\textbf{Random changes need necessary sets about as large as the fine-tunes' or larger.} Share of all variables of each featurisation that lie in the necessary set $K$, per known-answer task: tasks built to reuse (blue), tasks built new (orange) and a random change of the fine-tune's size (grey crosses; 12 of the 16 tasks have one). Dot or cross: mean of three seeds; bar: seed range. The ranges in the text are over the twelve tasks with a random change.}
+\label{fig:necessity}
+\end{figure}
+
+\subsection[No published tool we ran separates the known-answer tasks]{No published tool we ran separates the known-answer tasks}\label{sec:app_tools_detail}\label{sec:crosscoder}
+
+Table~\ref{tab:tools} gives each published tool's control and reading. We ran them only on the 67M, so the comparison
+says nothing about larger models. The notes below the table give each tool's set-up.
+
+\begin{table}[!htbp]
+\centering\small\renewcommand{\arraystretch}{1.2}
+\newcommand{\yes}{\ding{51}}\newcommand{\no}{\ding{55}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+tool & control passes & states read & reading \\
+\midrule
+\rowcolor{black!5} Crosscoder \citep{minder2025overcoming} & \yes\ at 800M tokens; a third plant only with the sign filter floored (0 under the literal filter) & the 48 fine-tunes of Fig.~\ref{fig:known} & $d$: reuse 0.32-0.57, new 0.26-0.54, random changes 0.54-0.66 (single states): overlap \\
+Activation difference lens \citep{minder2025narrow} & \no & control only & none \\
+\rowcolor{black!5} Circuit overlap \citep{wang2025circuit} & \yes & built edits; copy, lookup; five 96-key tasks & valid only on 96-key copy \\
+Pruning \citep{jain2023} & own check \yes; separation \no; readout port \no & a rank-one map built to reuse and a cipher & none \\
+\rowcolor{black!5} Reverse fine-tuning \citep{jain2023} & \yes & the 48 fine-tunes of Fig.~\ref{fig:known} & steps to undo half: reuse 8.8-16.0, new 8.8-14.1 and ciphered text 104: overlap \\
+Head patching (CMAP) \citep{prakash2024} & \yes & the 48 fine-tunes of Fig.~\ref{fig:known}, with tasks on the same keys scaled down to equal update size (by 0.52 to 1) & reuse 0.11-0.66, new 0.03-0.36 over seeds with a circuit: overlap; no circuit on lowercase or 4 other seeds \\
+\rowcolor{black!5} WeightWatch \citep{zhong2026weights} & \yes & the 48 fine-tunes of Fig.~\ref{fig:known}; realistic fine-tunes; built edits & $S$: reuse 1.11-2.96, new 0.95-1.81, randomly rotated updates 0.75-1.45 (single states); a detector, no reuse score \\
+Delta-Crosscoder \citep{kassem2026delta} & middle layer only & control only & misses a planted head of fine-tune size \\
+\rowcolor{black!5} Diff-SAE with latent scaling \citep{dumas2025diff} & \no & control only & not shown to reach fine-tune size \\
+SAE reconstruction gap \citep{kissane2024transfer} & \yes\ (random change) & the 48 fine-tunes of Fig.~\ref{fig:known} & reuse 0.004-0.020, new 0.012-0.063, random changes 0.0001-0.0020: above random, but overlap \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{No published tool we ran separates the known-answer tasks at fine-tune size: each fails its control, finds nothing,
+reads tasks built to reuse and built new alike, or gives no reuse score.} Ranges are task means over seeds, on the tasks built to reuse
+against those built new. Control: a plant or built edit with a known answer, read on the 67M; WeightWatch's is a
+planted trigger, and the reconstruction gap's a random change of the same weight size per fine-tune, so its tick is
+against a size reference, not a known answer. Neuron-level CMAP is in Figure~\ref{fig:known_appendix}.}
+\label{tab:tools}
+\end{table}
+
+\begin{itemize}
+\item \emph{Crosscoder.} Our reading $d$, from a BatchTopK crosscoder \citep{lindsey2024crosscoders} trained as
+\citet{minder2025overcoming} do, is the share of a fine-tune's activation change on shared latents minus the share on
+fine-tune-specific ones; as at most 0.020 of any change falls on the latter, $d$ is in effect the shared part. Tasks
+built to reuse and built new overlap (means 0.41 and 0.40), and training up to 800M tokens does not change this. Three random
+changes at one fine-tune's weight norms read above most fine-tunes, though they change the crosscoder's input about a
+hundred times less.
+\item \emph{Activation difference lens} \citep{minder2025narrow}. It reproduces on the authors' own Qwen fine-tunes.
+On the 67M's lowercase control, its causal effect on cross-entropy reads 0.0026, against a random maximum of 0.039.
+We ran only that score, with no grader, Patchscope or agent.
+\item \emph{Circuit overlap} \citep{wang2025circuit}, the authors' code with two small bugs in its overlap statistics
+fixed. It separates the built edits, but on trained fine-tunes the base model's circuit falls under the authors' 70\%
+faithfulness bar (57\% on copy, 26\% on lookup); of five 96-key tasks, only copy's passes.
+\item \emph{Pruning} \citep{jain2023}. On a planted wrapper it finds 12 of 13 planted units, and removing them undoes
+0.97 of the plant. But it did not separate a rank-one map built to reuse from a cipher by the margin set in advance,
+and our port of the authors' linear readout failed its own control.
+\item \emph{Reverse fine-tuning} \citep{jain2023} counts the steps to undo half of a state's change at the read
+position, training on the task's own windows with a KL loss. A planted wrapper of 13 base-model neurons comes back in
+4.0 steps, against 8.8 to 10.7 for ciphers scaled to the same size of change. Ciphered text, the smallest change,
+takes about 104.
+\item \emph{Head patching} \citep{prakash2024} reads the share of the gain that returns when the heads of each
+fine-tune's circuit, found by the authors' path patching, are patched into the base model. We read it on the log-odds
+of the trained answer rather than accuracy.
+\item \emph{WeightWatch} \citep{zhong2026weights}. Our score $S$ is the base model's output variance along the
+update's top directions. It separates the built strengthening (490) from the built new edits (5.5 and 1.9), but is
+blind to sign: the rebuilt edit reads 287.
+\item \emph{Delta-Crosscoder} \citep{kassem2026delta}, which we ported from the paper's text as no code was released,
+misses an attention head planted at a fine-tune's size. \emph{Diff-SAE} \citep{dumas2025diff} reads a grafted head
+at 0.078 and 0.073, a sixth of its pass bar of 0.44.
+\end{itemize}

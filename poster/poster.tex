@@ -1,0 +1,122 @@
+\documentclass{article}
+\usepackage[paperwidth=36in,paperheight=24in,margin=0in]{geometry}
+\usepackage[T1]{fontenc}
+\IfFileExists{librebaskerville.sty}{\usepackage{librebaskerville}}{\usepackage{mathptmx}}
+\IfFileExists{carlito.sty}{\usepackage[sfdefault]{carlito}}{\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\usepackage{graphicx,xcolor,tikz,amsmath,enumitem}
+\usepackage[skip=0.25in]{caption}
+
+\definecolor{mats}{HTML}{800020}
+\definecolor{cream}{HTML}{FFF7DF}
+\definecolor{ink}{HTML}{141414}
+\definecolor{grey}{HTML}{5C5C5C}
+\definecolor{panel}{HTML}{F7F5F2}
+\definecolor{edge}{HTML}{C9C2BA}
+\definecolor{reuse}{HTML}{0072B2}
+\definecolor{new}{HTML}{D55E00}
+\newcommand{\paperfigs}{../paper/figures/}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0.2in}\color{ink}
+\newcommand{\body}{\fontsize{26}{32}\selectfont}%
+\newcommand{\capsz}{\fontsize{23}{29}\selectfont}
+\newcommand{\hd}[1]{\par\vspace{0.15in}{\rmfamily\fontsize{36}{42}\selectfont\color{mats}\MakeUppercase{#1}}\par\vspace{0.1in}}
+\DeclareCaptionFont{poster}{\capsz\color{grey}}\captionsetup{font=poster,labelfont=bf}
+\setlist{leftmargin=0.6in,itemsep=0.12in,topsep=0.1in}
+\setlength{\fboxrule}{2pt}\setlength{\fboxsep}{0.15in}
+\newcommand{\panel}[2]{\par\noindent\fcolorbox{edge}{panel}{\includegraphics[width=\dimexpr\linewidth-0.3in-4pt\relax,#1]{#2}}\par}
+
+\newif\iffigonetop \figonetopfalse
+\iffigonetop\newcommand{\FigOneWidth}{17.5in}\else\newcommand{\FigOneWidth}{16in}\fi
+\newsavebox{\figone}
+\begin{document}\body
+\sbox{\figone}{\begin{minipage}{8.0in}\centering
+  \includegraphics[width=\linewidth]{figures/fig1_vertical.pdf}\par
+  \captionof{figure}{The definition on a toy graph.}
+\end{minipage}}%
+\newcommand{\figonegap}{\iffigonetop\vspace*{\dimexpr\ht\figone+\dp\figone+0.05in\relax}\fi}
+\begin{tikzpicture}[remember picture,overlay,x=1in,y=1in]
+  \fill[mats] (current page.north west) rectangle ++(36,-4);
+  \node[anchor=north west,inner sep=0] at ([shift={(1.2,-1.5)}]current page.north west)
+    {\includegraphics[width=5.8in]{figures/mats_logo_white.png}};
+  \node[anchor=west,inner sep=0,text width=26.2in,align=left] at ([shift={(8.5,-2)}]current page.north west) {%
+    {\rmfamily\fontsize{60}{70}\selectfont\color{white}A Mechanistic Foundation for the Elicitation Hypothesis}\\[0.35in]
+    {\fontsize{28}{34}\selectfont\color{white}Edwin Agnew\textsuperscript{1} \;\textperiodcentered\; Lee Sharkey\textsuperscript{2}}
+    \quad{\fontsize{22}{28}\selectfont\color{cream}\textsuperscript{1}MATS \quad \textsuperscript{2}Goodfire}};
+\end{tikzpicture}
+
+\vspace*{4.2in}\hspace*{1.2in}%
+\begin{minipage}[t]{8.0in}\vspace{0pt}\setlength{\parskip}{0.2in}%
+\vspace{0.1in}{\centering
+  {\rmfamily\fontsize{40}{48}\selectfont\color{mats}\MakeUppercase{The Elicitation Hypothesis}}\par\vspace{0.3in}
+  {\rmfamily\itshape\fontsize{42}{54}\selectfont Pre-training creates mechanisms;\\ post-training elicits them.}\par}
+
+\vspace{0.1in}\usebox{\figone}
+
+\end{minipage}%
+\hspace{0.6in}%
+\begin{minipage}[t]{6.6in}\vspace{0pt}\setlength{\parskip}{0.2in}
+\hd{Existing evidence cannot test it}
+Most evidence is behavioural, and different mechanisms can produce the same behaviour. Mechanistic studies find
+examples of reuse, but never test whether their methods could detect a new mechanism.
+
+\hd{Definition of reuse}
+Fix a featurisation of the base model $M$ (SAE latents, neurons or VPD subcomponents).
+A variable of the fine-tune $F$ is \emph{reused} for a behaviour when it is
+\begin{itemize}
+  \item[\textbf{1.}] \textbf{necessary:} intervening on it changes $F$'s behaviour, and
+  \item[\textbf{2.}] \textbf{retained:} $F$ still computes it with $M$'s mechanism, up to an equivalence of mechanism (here: a positive rescaling).
+\end{itemize}
+The \textbf{rescale rate} $\rho$ measures retention: the share of $F$'s change to its necessary variables that
+rescales $M$'s mechanisms.
+
+\hd{Why it matters}
+Alignment approaches lean on the hypothesis: \textbf{persona vectors}, \textbf{weak-to-strong generalisation},
+\textbf{alignment pre-training}. Each is less reliable if post-training builds new mechanisms.
+
+\end{minipage}%
+\hspace{0.6in}%
+\begin{minipage}[t]{7.2in}\vspace{0pt}\setlength{\parskip}{0.2in}
+\hd{Methods}
+Goodfire's 67M Pile model, which has a VPD.
+\begin{itemize}
+  \item \textbf{Built edits} with a known answer: reuse or new.
+  \item \textbf{16 known-answer fine-tunes}: 8 built to reuse, 8 built new.
+  \item \textbf{12 realistic fine-tunes}, tiered by LLM raters.
+\end{itemize}
+\hd{Finding 1: necessity, not yet retention}
+Fine-tunes built new need about as many base-model variables as those built to reuse, and so do random changes.
+The rescale rate tells hand-built reuse from new, but is \textbf{low for every trained fine-tune}, a little above random.
+
+\panel{}{\paperfigs definition.pdf}
+\captionof{figure}{Rescale rate (log scale). Left of each panel: hand-built edits; right: fine-tunes.
+\textcolor{reuse}{Built to reuse}, \textcolor{new}{built new}, grey: random changes of the same size.}
+
+\textbf{The rate can see a rescaling:} updates that only rescale score high at neurons and SAE latents (not at VPD).
+
+\textbf{Rescaling may be too strict:} a necessary induction head still passes the induction-head test, yet only
+10-14\% of its change is a rescaling.
+
+\end{minipage}%
+\hspace{0.6in}%
+\begin{minipage}[t]{10.0in}\vspace{0pt}\setlength{\parskip}{0.2in}\hd{Finding 2: proxies track reliance}
+Of the measures we could compare, only the rewiring score separates every reuse task from every new task.
+But it ranks the tasks by \textbf{reliance} (gain lost with the necessary variables switched off), and we cannot show that it measures retention.
+
+\panel{}{figures/known_tools_poster.pdf}
+\captionof{figure}{Left: three cheap proxies; right: three published tools. \textcolor{reuse}{Built to reuse},
+\textcolor{new}{built new}.}
+
+\hd{Realistic fine-tunes}
+No proxy ranks the twelve realistic fine-tunes by the LLM raters' tier beyond chance.
+
+\panel{}{figures/realistic_poster.pdf}
+\captionof{figure}{The three proxies on the twelve realistic fine-tunes, against the raters' tier from new to
+reuse; $\tau$: Kendall's rank correlation with the tier.}
+
+\textbf{Open:} a looser equivalence of mechanism; larger models; RL.
+
+\vspace{0.1in}
+{\capsz MATS program. Paper: \todo{link / QR}}
+\end{minipage}%
+\end{document}

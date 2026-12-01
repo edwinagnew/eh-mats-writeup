@@ -1,0 +1,609 @@
+\begin{thebibliography}{78}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Braun et~al.(2025)Braun, Bushnaq, Heimersheim, Mendel, and
+  Sharkey]{braun2025apd}
+Dan Braun, Lucius Bushnaq, Stefan Heimersheim, Jake Mendel, and Lee Sharkey.
+\newblock Interpretability in parameter space: Minimizing mechanistic
+  description length with attribution-based parameter decomposition, 2025.
+\newblock arXiv:2501.14926.
+
+\bibitem[Bricken et~al.(2023)Bricken, Templeton, Batson, Chen, Jermyn, Conerly,
+  Turner, Anil, Denison, Askell, et~al.]{bricken2023monosemanticity}
+Trenton Bricken, Adly Templeton, Joshua Batson, Brian Chen, Adam Jermyn, Tom
+  Conerly, Nick Turner, Cem Anil, Carson Denison, Amanda Askell, et~al.
+\newblock Towards monosemanticity: Decomposing language models with dictionary
+  learning.
+\newblock Transformer Circuits Thread, 2023.
+\newblock \url{https://transformer-circuits.pub/2023/monosemantic-features}.
+
+\bibitem[Bricken et~al.(2024)Bricken, Mishra-Sharma, Marcus, Jermyn, Olah,
+  Rivoire, and Henighan]{bricken2024stagewise}
+Trenton Bricken, Siddharth Mishra-Sharma, Jonathan Marcus, Adam Jermyn,
+  Christopher Olah, Kelley Rivoire, and Thomas Henighan.
+\newblock Stage-wise model diffing.
+\newblock Transformer Circuits Thread,
+  \url{https://transformer-circuits.pub/2024/model-diffing/index.html}, 2024.
+
+\bibitem[Burns et~al.(2023)Burns, Izmailov, Kirchner, Baker, Gao,
+  Aschenbrenner, Chen, Ecoffet, Joglekar, Leike, Sutskever, and
+  Wu]{burns2023weak}
+Collin Burns, Pavel Izmailov, Jan~Hendrik Kirchner, Bowen Baker, Leo Gao,
+  Leopold Aschenbrenner, Yining Chen, Adrien Ecoffet, Manas Joglekar, Jan
+  Leike, Ilya Sutskever, and Jeff Wu.
+\newblock Weak-to-strong generalization: Eliciting strong capabilities with
+  weak supervision.
+\newblock \emph{arXiv preprint arXiv:2312.09390}, 2023.
+
+\bibitem[Bushnaq et~al.(2025)Bushnaq, Braun, and Sharkey]{bushnaq2025spd}
+Lucius Bushnaq, Dan Braun, and Lee Sharkey.
+\newblock Stochastic parameter decomposition, 2025.
+\newblock arXiv:2506.20790.
+
+\bibitem[Bushnaq et~al.(2026)Bushnaq, Braun, Clive-Griffin, Bussmann, Hu,
+  Ivanitskiy, Linsefors, and Sharkey]{bushnaq2026vpd}
+Lucius Bushnaq, Dan Braun, Oliver Clive-Griffin, Bart Bussmann, Nathan Hu,
+  Michael Ivanitskiy, Linda Linsefors, and Lee Sharkey.
+\newblock Interpreting language model parameters, 2026.
+\newblock arXiv:2610.20748.
+
+\bibitem[Bussmann et~al.(2024)Bussmann, Leask, and
+  Nanda]{bussmann2024batchtopk}
+Bart Bussmann, Patrick Leask, and Neel Nanda.
+\newblock Batchtopk sparse autoencoders.
+\newblock \emph{arXiv preprint arXiv:2412.06410}, 2024.
+
+\bibitem[Cammarata(2026)]{cammarata2026clean}
+Nick Cammarata.
+\newblock Neural networks are already clean.
+\newblock \url{https://already-clean.goodfire.com/essay.md}, 2026.
+\newblock Goodfire essay.
+
+\bibitem[Cao et~al.(2026)Cao, Pruinelli, and Thai]{cao2026aspd}
+Tue~M. Cao, Lisiane Pruinelli, and My~T. Thai.
+\newblock Weights read and write features: Scalable parameter decomposition
+  grounded in activation space.
+\newblock \emph{arXiv preprint arXiv:2609.37731}, 2026.
+
+\bibitem[Chen et~al.(2025)Chen, Arditi, Sleight, Evans, and
+  Lindsey]{chen2025personavectors}
+Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans, and Jack Lindsey.
+\newblock Persona vectors: Monitoring and controlling character traits in
+  language models.
+\newblock \emph{arXiv preprint arXiv:2507.21509}, 2025.
+
+\bibitem[Chhabra et~al.(2025)Chhabra, Zhu, and
+  Khalili]{chhabra2025neuroplasticity}
+Vishnu~Kabir Chhabra, Ding Zhu, and Mohammad~Mahdi Khalili.
+\newblock Neuroplasticity and corruption in model mechanisms: A case study of
+  indirect object identification.
+\newblock \emph{arXiv preprint arXiv:2503.01896}, 2025.
+
+\bibitem[Cunningham et~al.(2024)Cunningham, Ewart, Riggs, Huben, and
+  Sharkey]{cunningham2023sparse}
+Hoagy Cunningham, Aidan Ewart, Logan Riggs, Robert Huben, and Lee Sharkey.
+\newblock Sparse autoencoders find highly interpretable features in language
+  models.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Deeb and Roger(2024)]{deeb2024unlearning}
+Aghyad Deeb and Fabien Roger.
+\newblock Do unlearning methods remove information from language model weights?
+\newblock \emph{arXiv preprint arXiv:2410.08827}, 2024.
+
+\bibitem[{DeepSeek-AI}(2025)]{deepseek2025r1}
+{DeepSeek-AI}.
+\newblock {DeepSeek-R1}: Incentivizing reasoning capability in {LLMs} via
+  reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2501.12948}, 2025.
+
+\bibitem[Dumas et~al.(2025)Dumas, Minder, and Nanda]{dumas2025diff}
+Cl{\'e}ment Dumas, Julian Minder, and Neel Nanda.
+\newblock What we learned trying to diff base and chat models (and why it
+  matters).
+\newblock LessWrong,
+  \url{https://www.lesswrong.com/posts/xmpauEXEerzYcJKNm/what-we-learned-trying-to-diff-base-and-chat-models-and-why},
+  2025.
+
+\bibitem[Geiger et~al.(2021)Geiger, Lu, Icard, and Potts]{geiger2021causal}
+Atticus Geiger, Hanson Lu, Thomas Icard, and Christopher Potts.
+\newblock Causal abstractions of neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+\newblock arXiv:2106.02997.
+
+\bibitem[Geiger et~al.(2022)Geiger, Wu, Lu, Rozner, Kreiss, Icard, Goodman, and
+  Potts]{geiger2022iia}
+Atticus Geiger, Zhengxuan Wu, Hanson Lu, Josh Rozner, Elisa Kreiss, Thomas
+  Icard, Noah~D. Goodman, and Christopher Potts.
+\newblock Inducing causal structure for interpretable neural networks.
+\newblock In \emph{International Conference on Machine Learning}, 2022.
+\newblock arXiv:2112.00826.
+
+\bibitem[Geiger et~al.(2024)Geiger, Wu, Potts, Icard, and
+  Goodman]{geiger2024alignments}
+Atticus Geiger, Zhengxuan Wu, Christopher Potts, Thomas Icard, and Noah~D.
+  Goodman.
+\newblock Finding alignments between interpretable causal variables and
+  distributed neural representations.
+\newblock In \emph{Conference on Causal Learning and Reasoning}, 2024.
+\newblock arXiv:2303.02536.
+
+\bibitem[Geiger et~al.(2025)Geiger, Ibeling, Zur, Chaudhary, Chauhan, Huang,
+  Arora, Wu, Goodman, Potts, and Icard]{geiger2025}
+Atticus Geiger, Duligur Ibeling, Amir Zur, Maheep Chaudhary, Sonakshi Chauhan,
+  Jing Huang, Aryaman Arora, Zhengxuan Wu, Noah Goodman, Christopher Potts, and
+  Thomas Icard.
+\newblock Causal abstraction: A theoretical foundation for mechanistic
+  interpretability.
+\newblock \emph{Journal of Machine Learning Research}, 26\penalty0
+  (83):\penalty0 1--64, 2025.
+\newblock arXiv:2301.04709.
+
+\bibitem[Gekhman et~al.(2024)Gekhman, Yona, Aharoni, Eyal, Feder, Reichart, and
+  Herzig]{gekhman2024hallucinations}
+Zorik Gekhman, Gal Yona, Roee Aharoni, Matan Eyal, Amir Feder, Roi Reichart,
+  and Jonathan Herzig.
+\newblock Does fine-tuning {LLM}s on new knowledge encourage hallucinations?
+\newblock \emph{arXiv preprint arXiv:2405.05904}, 2024.
+
+\bibitem[{gfissore}(2021)]{arxivabstracts2021}
+{gfissore}.
+\newblock arxiv-abstracts-2021.
+\newblock \url{https://huggingface.co/datasets/gfissore/arxiv-abstracts-2021},
+  2021.
+\newblock Hugging Face dataset.
+
+\bibitem[{Goodfire Research}(2026)]{goodfire2026neurons}
+{Goodfire Research}.
+\newblock Neurons as an interpretable basis.
+\newblock
+  \url{https://www.goodfire.com/research/neurons-as-an-interpretable-basis},
+  2026.
+
+\bibitem[Hermann et~al.(2015)Hermann, Ko{\v{c}}isk{\'y}, Grefenstette,
+  Espeholt, Kay, Suleyman, and Blunsom]{hermann2015teaching}
+Karl~Moritz Hermann, Tom{\'a}{\v{s}} Ko{\v{c}}isk{\'y}, Edward Grefenstette,
+  Lasse Espeholt, Will Kay, Mustafa Suleyman, and Phil Blunsom.
+\newblock Teaching machines to read and comprehend.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~28, 2015.
+
+\bibitem[Huang et~al.(2025)Huang, Block, Foster, Rohatgi, Zhang, Simchowitz,
+  Ash, and Krishnamurthy]{huang2025sharpening}
+Audrey Huang, Adam Block, Dylan~J. Foster, Dhruv Rohatgi, Cyril Zhang, Max
+  Simchowitz, Jordan~T. Ash, and Akshay Krishnamurthy.
+\newblock Self-improvement in language models: The sharpening mechanism.
+\newblock In \emph{ICLR}, 2025.
+\newblock arXiv:2412.01951.
+
+\bibitem[Jain et~al.(2024{\natexlab{a}})Jain, Kirk, Lubana, Dick, Tanaka,
+  Grefenstette, Rockt{\"a}schel, and Krueger]{jain2023}
+Samyak Jain, Robert Kirk, Ekdeep~Singh Lubana, Robert~P. Dick, Hidenori Tanaka,
+  Edward Grefenstette, Tim Rockt{\"a}schel, and David~Scott Krueger.
+\newblock Mechanistically analyzing the effects of fine-tuning on procedurally
+  defined tasks.
+\newblock In \emph{International Conference on Learning Representations},
+  2024{\natexlab{a}}.
+\newblock arXiv:2311.12786.
+
+\bibitem[Jain et~al.(2024{\natexlab{b}})Jain, Lubana, Oksuz, Joy, Torr, Sanyal,
+  and Dokania]{jain2024safety}
+Samyak Jain, Ekdeep~Singh Lubana, Kemal Oksuz, Tom Joy, Philip H.~S. Torr,
+  Amartya Sanyal, and Puneet~K. Dokania.
+\newblock What makes and breaks safety fine-tuning? a mechanistic study,
+  2024{\natexlab{b}}.
+\newblock arXiv:2407.10264.
+
+\bibitem[Karvonen et~al.(2025)Karvonen, Rager, Lin, Tigges, Bloom, Chanin, Lau,
+  Farrell, McDougall, Ayonrinde, Till, Wearden, Conmy, Marks, and
+  Nanda]{karvonen2025saebench}
+Adam Karvonen, Can Rager, Johnny Lin, Curt Tigges, Joseph Bloom, David Chanin,
+  Yeu-Tong Lau, Eoin Farrell, Callum McDougall, Kola Ayonrinde, Demian Till,
+  Matthew Wearden, Arthur Conmy, Samuel Marks, and Neel Nanda.
+\newblock {SAEBench}: A comprehensive benchmark for sparse autoencoders in
+  language model interpretability.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+\newblock arXiv:2503.09532.
+
+\bibitem[Kassem et~al.(2026)Kassem, Jiralerspong, Rostamzadeh, and
+  Farnadi]{kassem2026delta}
+Aly Kassem, Thomas Jiralerspong, Negar Rostamzadeh, and Golnoosh Farnadi.
+\newblock Delta-crosscoder: Robust crosscoder model diffing in narrow
+  fine-tuning regimes.
+\newblock \emph{arXiv preprint arXiv:2603.04426}, 2026.
+
+\bibitem[Kissane et~al.(2024)Kissane, Krzyzanowski, Conmy, and
+  Nanda]{kissane2024transfer}
+Connor Kissane, Robert Krzyzanowski, Arthur Conmy, and Neel Nanda.
+\newblock {SAEs} (usually) transfer between base and chat models.
+\newblock Alignment Forum, 2024.
+\newblock URL
+  \url{https://www.alignmentforum.org/posts/fmwk6qxrpW8d4jvbd/saes-usually-transfer-between-base-and-chat-models}.
+
+\bibitem[Kotha et~al.(2023)Kotha, Springer, and
+  Raghunathan]{kotha2023forgetting}
+Suhas Kotha, Jacob~Mitchell Springer, and Aditi Raghunathan.
+\newblock Understanding catastrophic forgetting in language models via implicit
+  inference.
+\newblock \emph{arXiv preprint arXiv:2309.10105}, 2023.
+
+\bibitem[Kumar et~al.(2022)Kumar, Raghunathan, Jones, Ma, and
+  Liang]{kumar2022distort}
+Ananya Kumar, Aditi Raghunathan, Robbie Jones, Tengyu Ma, and Percy Liang.
+\newblock Fine-tuning can distort pretrained features and underperform
+  out-of-distribution.
+\newblock In \emph{ICLR}, 2022.
+\newblock arXiv:2202.10054.
+
+\bibitem[Lambert(2025)]{lambert2025elicitation}
+Nathan Lambert.
+\newblock Elicitation, the simplest way to understand post-training.
+\newblock Interconnects (blog),
+  \url{https://www.interconnects.ai/p/elicitation-theory-of-post-training},
+  March 2025.
+
+\bibitem[Lee et~al.(2024)Lee, Bai, Pres, Wattenberg, Kummerfeld, and
+  Mihalcea]{lee2024dpo}
+Andrew Lee, Xiaoyan Bai, Itamar Pres, Martin Wattenberg, Jonathan~K.
+  Kummerfeld, and Rada Mihalcea.
+\newblock A mechanistic understanding of alignment algorithms: A case study on
+  {DPO} and toxicity.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
+\newblock arXiv:2401.01967.
+
+\bibitem[Lehalleur et~al.(2025)Lehalleur, Hoogland, Farrugia-Roberts, Wei,
+  Oldenziel, Wang, Carroll, and Murfet]{lehalleur2025you}
+Simon~Pepin Lehalleur, Jesse Hoogland, Matthew Farrugia-Roberts, Susan Wei,
+  Alexander~Gietelink Oldenziel, George Wang, Liam Carroll, and Daniel Murfet.
+\newblock You are what you eat -- {AI} alignment requires understanding how
+  data shapes structure and generalisation.
+\newblock \emph{arXiv preprint arXiv:2502.05475}, 2025.
+
+\bibitem[Li and Liu(2026)]{li2026elicitation}
+Yuhao Li and Shengchao Liu.
+\newblock On distinguishing capability elicitation from capability creation in
+  post-training: A free-energy perspective.
+\newblock \emph{arXiv preprint arXiv:2605.08368}, 2026.
+
+\bibitem[Lin et~al.(2024)Lin, Ravichander, Lu, Dziri, Sclar, Chandu,
+  Bhagavatula, and Choi]{lin2024urial}
+Bill~Yuchen Lin, Abhilasha Ravichander, Ximing Lu, Nouha Dziri, Melanie Sclar,
+  Khyathi Chandu, Chandra Bhagavatula, and Yejin Choi.
+\newblock The unlocking spell on base {LLMs}: Rethinking alignment via
+  in-context learning.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock arXiv:2312.01552.
+
+\bibitem[Lindsey et~al.(2024)Lindsey, Templeton, Marcus, Conerly, Batson, and
+  Olah]{lindsey2024crosscoders}
+Jack Lindsey, Adly Templeton, Jonathan Marcus, Thomas Conerly, Joshua Batson,
+  and Christopher Olah.
+\newblock Sparse crosscoders for cross-layer features and model diffing.
+\newblock Transformer Circuits Thread,
+  \url{https://transformer-circuits.pub/2024/crosscoders/index.html}, 2024.
+
+\bibitem[Liu et~al.(2022)Liu, Tam, Muqeeth, Mohta, Huang, Bansal, and
+  Raffel]{liu2022ia3}
+Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit
+  Bansal, and Colin Raffel.
+\newblock Few-shot parameter-efficient fine-tuning is better and cheaper than
+  in-context learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+\newblock arXiv:2205.05638.
+
+\bibitem[Liu et~al.(2025)Liu, Diao, Lu, Hu, Dong, Choi, Kautz, and
+  Dong]{liu2025prorl}
+Mingjie Liu, Shizhe Diao, Ximing Lu, Jian Hu, Xin Dong, Yejin Choi, Jan Kautz,
+  and Yi~Dong.
+\newblock {ProRL}: Prolonged reinforcement learning expands reasoning
+  boundaries in large language models.
+\newblock \emph{arXiv preprint arXiv:2505.24864}, 2025.
+
+\bibitem[Marks et~al.(2026)Marks, Lindsey, and Olah]{marks2026persona}
+Sam Marks, Jack Lindsey, and Chris Olah.
+\newblock The persona selection model: Why {AI} assistants might behave like
+  humans.
+\newblock Anthropic Alignment Science Blog,
+  \url{https://alignment.anthropic.com/2026/psm/}, February 2026.
+\newblock Posted 2026-02-23.
+
+\bibitem[Marks et~al.(2025)Marks, Rager, Michaud, Belinkov, Bau, and
+  Mueller]{marks2024sparse}
+Samuel Marks, Can Rager, Eric~J. Michaud, Yonatan Belinkov, David Bau, and
+  Aaron Mueller.
+\newblock Sparse feature circuits: Discovering and editing interpretable causal
+  graphs in language models.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock arXiv:2403.19647.
+
+\bibitem[M{\'e}loux et~al.(2025)M{\'e}loux, Maniu, Portet, and
+  Peyrard]{meloux2025identifiable}
+Maxime M{\'e}loux, Silviu Maniu, Fran{\c{c}}ois Portet, and Maxime Peyrard.
+\newblock Everything, everywhere, all at once: Is mechanistic interpretability
+  identifiable?
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock arXiv:2502.20914.
+
+\bibitem[Miller(2026)]{miller2026posttraining}
+Joel Miller.
+\newblock The rise of post-training.
+\newblock \url{https://www.exobrain.co.uk/insights/the-rise-of-post-training},
+  2026.
+\newblock ExoBrain, 9 October 2026.
+
+\bibitem[Minder et~al.(2025)Minder, Dumas, Juang, Chughtai, and
+  Nanda]{minder2025overcoming}
+Julian Minder, Cl{\'e}ment Dumas, Caden Juang, Bilal Chughtai, and Neel Nanda.
+\newblock Overcoming sparsity artifacts in crosscoders to interpret
+  chat-tuning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock arXiv:2504.02922.
+
+\bibitem[Minder et~al.(2026)Minder, Dumas, Slocum, Casademunt, Holmes, West,
+  and Nanda]{minder2025narrow}
+Julian Minder, Cl{\'e}ment Dumas, Stewart Slocum, Helena Casademunt, Cameron
+  Holmes, Robert West, and Neel Nanda.
+\newblock Narrow finetuning leaves clearly readable traces in activation
+  differences.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock arXiv:2510.13900.
+
+\bibitem[Modell et~al.(2025)Modell, Rubin-Delanchy, and
+  Whiteley]{modell2025origins}
+Alexander Modell, Patrick Rubin-Delanchy, and Nick Whiteley.
+\newblock The origins of representation manifolds in large language models.
+\newblock \emph{arXiv preprint arXiv:2505.18235}, 2025.
+
+\bibitem[Nanda(2023)]{nanda2023attribution}
+Neel Nanda.
+\newblock Attribution patching: Activation patching at industrial scale.
+\newblock Blog post, 2023.
+\newblock URL
+  \url{https://www.neelnanda.io/mechanistic-interpretability/attribution-patching}.
+
+\bibitem[Olsson et~al.(2022)Olsson, Elhage, Nanda, Joseph, DasSarma, Henighan,
+  Mann, Askell, Bai, Chen, Conerly, Drain, Ganguli, Hatfield-Dodds, Hernandez,
+  Johnston, Jones, Kernion, Lovitt, Ndousse, Amodei, Brown, Clark, Kaplan,
+  McCandlish, and Olah]{olsson2022context}
+Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma,
+  Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly,
+  Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Scott
+  Johnston, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario
+  Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah.
+\newblock In-context learning and induction heads.
+\newblock \emph{Transformer Circuits Thread}, 2022.
+\newblock URL
+  \url{https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html}.
+
+\bibitem[Panigrahi et~al.(2023)Panigrahi, Saunshi, Zhao, and
+  Arora]{panigrahi2023}
+Abhishek Panigrahi, Nikunj Saunshi, Haoyu Zhao, and Sanjeev Arora.
+\newblock Task-specific skill localization in fine-tuned language models.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+\newblock arXiv:2302.06600.
+
+\bibitem[Prakash et~al.(2024)Prakash, Shaham, Haklay, Belinkov, and
+  Bau]{prakash2024}
+Nikhil Prakash, Tamar~Rott Shaham, Tal Haklay, Yonatan Belinkov, and David Bau.
+\newblock Fine-tuning enhances existing mechanisms: a case study on entity
+  tracking.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock arXiv:2402.14811.
+
+\bibitem[Qi et~al.(2025)Qi, Panda, Lyu, Ma, Roy, Beirami, Mittal, and
+  Henderson]{qi2024shallow}
+Xiangyu Qi, Ashwinee Panda, Kaifeng Lyu, Xiao Ma, Subhrajit Roy, Ahmad Beirami,
+  Prateek Mittal, and Peter Henderson.
+\newblock Safety alignment should be made more than just a few tokens deep.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock arXiv:2406.05946.
+
+\bibitem[Raghavendra et~al.(2024)Raghavendra, Nath, and
+  Hendryx]{raghavendra2024revisiting}
+Mohit Raghavendra, Vaskar Nath, and Sean Hendryx.
+\newblock Revisiting the superficial alignment hypothesis.
+\newblock \emph{arXiv preprint arXiv:2410.03717}, 2024.
+
+\bibitem[Raghu et~al.(2020)Raghu, Raghu, Bengio, and Vinyals]{raghu2020maml}
+Aniruddh Raghu, Maithra Raghu, Samy Bengio, and Oriol Vinyals.
+\newblock Rapid learning or feature reuse? towards understanding the
+  effectiveness of {MAML}.
+\newblock In \emph{ICLR}, 2020.
+\newblock arXiv:1909.09157.
+
+\bibitem[Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and
+  Liang]{rajpurkar2016squad}
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang.
+\newblock {SQuAD}: 100,000+ questions for machine comprehension of text.
+\newblock In \emph{Proceedings of the 2016 Conference on Empirical Methods in
+  Natural Language Processing}, pages 2383--2392, 2016.
+
+\bibitem[Rimsky et~al.(2024)Rimsky, Gabrieli, Schulz, Tong, Hubinger, and
+  Turner]{rimsky2024}
+Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and
+  Alexander~Matt Turner.
+\newblock Steering {Llama} 2 via contrastive activation addition.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics}, 2024.
+\newblock arXiv:2312.06681.
+
+\bibitem[Roy and Vetterli(2007)]{roy2007}
+Olivier Roy and Martin Vetterli.
+\newblock The effective rank: A measure of effective dimensionality.
+\newblock In \emph{15th European Signal Processing Conference (EUSIPCO)}, pages
+  606--610, 2007.
+
+\bibitem[See et~al.(2017)See, Liu, and Manning]{see2017get}
+Abigail See, Peter~J. Liu, and Christopher~D. Manning.
+\newblock Get to the point: Summarization with pointer-generator networks.
+\newblock In \emph{Proceedings of the 55th Annual Meeting of the Association
+  for Computational Linguistics}, pages 1073--1083, 2017.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo]{shao2024deepseekmath}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei
+  Zhang, Mingchuan Zhang, Y.~K. Li, Y.~Wu, and Daya Guo.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock \emph{arXiv preprint arXiv:2402.03300}, 2024.
+
+\bibitem[Sharkey et~al.(2025)Sharkey, Chughtai, Batson, Lindsey, Wu, Bushnaq,
+  Goldowsky-Dill, Heimersheim, Ortega, Bloom, Biderman, Garriga-Alonso, Conmy,
+  Nanda, Rumbelow, Wattenberg, Schoots, Miller, Michaud, Casper, Tegmark,
+  Saunders, Bau, Todd, Geiger, Geva, Hoogland, Murfet, and
+  McGrath]{sharkey2025open}
+Lee Sharkey, Bilal Chughtai, Joshua Batson, Jack Lindsey, Jeff Wu, Lucius
+  Bushnaq, Nicholas Goldowsky-Dill, Stefan Heimersheim, Alejandro Ortega,
+  Joseph Bloom, Stella Biderman, Adria Garriga-Alonso, Arthur Conmy, Neel
+  Nanda, Jessica Rumbelow, Martin Wattenberg, Nandi Schoots, Joseph Miller,
+  Eric~J. Michaud, Stephen Casper, Max Tegmark, William Saunders, David Bau,
+  Eric Todd, Atticus Geiger, Mor Geva, Jesse Hoogland, Daniel Murfet, and Tom
+  McGrath.
+\newblock Open problems in mechanistic interpretability, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.16496}.
+
+\bibitem[Shone and Dunlap(2026{\natexlab{a}})]{shone2026neuronsapps}
+Jasmine Shone and Lisa Dunlap.
+\newblock Returning to the neuron basis for interpretability, part 2: Using
+  neurons for safety applications.
+\newblock
+  \url{https://alignment.anthropic.com/2026/neuron-basis-applications/},
+  2026{\natexlab{a}}.
+\newblock Anthropic Alignment Science blog.
+
+\bibitem[Shone and Dunlap(2026{\natexlab{b}})]{shone2026neuronstheory}
+Jasmine Shone and Lisa Dunlap.
+\newblock Returning to the neuron basis for interpretability, part 1: Answering
+  three objections.
+\newblock \url{https://alignment.anthropic.com/2026/neuron-basis-theory/},
+  2026{\natexlab{b}}.
+\newblock Anthropic Alignment Science blog.
+
+\bibitem[Shuttleworth et~al.(2024)Shuttleworth, Andreas, Torralba, and
+  Sharma]{shuttleworth2024lora}
+Reece Shuttleworth, Jacob Andreas, Antonio Torralba, and Pratyusha Sharma.
+\newblock {LoRA} vs full fine-tuning: An illusion of equivalence.
+\newblock \emph{arXiv preprint arXiv:2410.21228}, 2024.
+
+\bibitem[Socher et~al.(2013)Socher, Perelygin, Wu, Chuang, Manning, Ng, and
+  Potts]{socher2013recursive}
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher~D. Manning,
+  Andrew Ng, and Christopher Potts.
+\newblock Recursive deep models for semantic compositionality over a sentiment
+  treebank.
+\newblock In \emph{Proceedings of the 2013 Conference on Empirical Methods in
+  Natural Language Processing}, pages 1631--1642, 2013.
+
+\bibitem[Sutter et~al.(2025)Sutter, Minder, Hofmann, and Pimentel]{sutter2025}
+Denis Sutter, Julian Minder, Thomas Hofmann, and Tiago Pimentel.
+\newblock The non-linear representation dilemma: Is causal abstraction enough
+  for mechanistic interpretability?, 2025.
+\newblock arXiv:2507.08802.
+
+\bibitem[Syed et~al.(2024)Syed, Rager, and Conmy]{syed2023}
+Aaquib Syed, Can Rager, and Arthur Conmy.
+\newblock Attribution patching outperforms automated circuit discovery.
+\newblock In \emph{Proceedings of the 7th BlackboxNLP Workshop}, 2024.
+\newblock arXiv:2310.10348 (2023).
+
+\bibitem[Tice et~al.(2026)Tice, Radmard, Ratnam, Kim, Africa, and
+  O'Brien]{tice2026alignment}
+Cameron Tice, Puria Radmard, Samuel Ratnam, Andy Kim, David Africa, and Kyle
+  O'Brien.
+\newblock Alignment pretraining: {AI} discourse causes self-fulfilling
+  (mis)alignment.
+\newblock \emph{arXiv preprint arXiv:2601.10160}, 2026.
+
+\bibitem[Tjong Kim~Sang and De~Meulder(2003)]{tjongkimsang2003conll}
+Erik~F. Tjong Kim~Sang and Fien De~Meulder.
+\newblock Introduction to the {CoNLL}-2003 shared task: Language-independent
+  named entity recognition.
+\newblock In \emph{Proceedings of the Seventh Conference on Natural Language
+  Learning at HLT-NAACL 2003}, pages 142--147, 2003.
+
+\bibitem[Turner et~al.(2023)Turner, Thiergart, Leech, Udell, Vazquez, Mini, and
+  MacDiarmid]{turner2023}
+Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J.
+  Vazquez, Ulisse Mini, and Monte MacDiarmid.
+\newblock Steering language models with activation engineering, 2023.
+\newblock arXiv:2308.10248.
+
+\bibitem[Venhoff et~al.(2026)Venhoff, Arcuschin, Torr, Conmy, and
+  Nanda]{venhoff2025base}
+Constantin Venhoff, Iv{\'a}n Arcuschin, Philip Torr, Arthur Conmy, and Neel
+  Nanda.
+\newblock Base models know how to reason, thinking models learn when.
+\newblock In \emph{International Conference on Machine Learning}, 2026.
+\newblock arXiv:2510.07364v4; v1 posted October 2025.
+
+\bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Dupr{\'e}~la Tour, Watkins,
+  Makelov, Chi, Miserendino, Wang, Rajaram, Heidecke, Patwardhan, and
+  Mossing]{wang2025persona}
+Miles Wang, Tom Dupr{\'e}~la Tour, Olivia Watkins, Alex Makelov, Ryan~A. Chi,
+  Samuel Miserendino, Jeffrey Wang, Achyuta Rajaram, Johannes Heidecke, Tejal
+  Patwardhan, and Dan Mossing.
+\newblock Persona features control emergent misalignment, 2025{\natexlab{a}}.
+\newblock arXiv:2506.19823.
+
+\bibitem[Wang et~al.(2025{\natexlab{b}})Wang, Hu, Du, Cheng, Wang, and
+  Zou]{wang2025circuit}
+Xu~Wang, Yan Hu, Wenyu Du, Reynold Cheng, Benyou Wang, and Difan Zou.
+\newblock Towards understanding fine-tuning mechanisms of {LLM}s via circuit
+  analysis.
+\newblock \emph{arXiv preprint arXiv:2502.11812}, 2025{\natexlab{b}}.
+
+\bibitem[Ward et~al.(2025)Ward, Lin, Venhoff, and Nanda]{ward2025reasoning}
+Jake Ward, Chuqiao Lin, Constantin Venhoff, and Neel Nanda.
+\newblock Reasoning-finetuning repurposes latent representations in base
+  models.
+\newblock ICML 2025 Workshop on Actionable Interpretability, 2025.
+\newblock arXiv:2507.12638.
+
+\bibitem[Wen et~al.(2025)Wen, Liu, Zheng, Ye, Wu, Wang, Xu, Liang, Li, Miao,
+  Bian, and Yang]{wen2026rlvr}
+Xumeng Wen, Zihan Liu, Shun Zheng, Shengyu Ye, Zhirong Wu, Yang Wang, Zhijian
+  Xu, Xiao Liang, Junjie Li, Ziming Miao, Jiang Bian, and Mao Yang.
+\newblock Reinforcement learning with verifiable rewards implicitly
+  incentivizes correct reasoning in base {LLM}s.
+\newblock \emph{arXiv preprint arXiv:2506.14245}, 2025.
+
+\bibitem[Yu et~al.(2026)Yu, Ye, Wang, and Zou]{yu2026distill}
+Zichao Yu, Qianshuo Ye, Xu~Wang, and Difan Zou.
+\newblock Understanding on-policy distillation: A mechanistic interpretability
+  perspective via sparse crosscoders.
+\newblock \emph{arXiv preprint arXiv:2609.35210}, 2026.
+
+\bibitem[Yue et~al.(2025)Yue, Chen, Lu, Zhao, Wang, Yue, Song, and
+  Huang]{yue2025}
+Yang Yue, Zhiqi Chen, Rui Lu, Andrew Zhao, Zhaokai Wang, Yang Yue, Shiji Song,
+  and Gao Huang.
+\newblock Does reinforcement learning really incentivize reasoning capacity in
+  {LLMs} beyond the base model?
+\newblock \emph{arXiv preprint arXiv:2504.13837}, 2025.
+
+\bibitem[Zhang et~al.(2015)Zhang, Zhao, and LeCun]{zhang2015character}
+Xiang Zhang, Junbo Zhao, and Yann LeCun.
+\newblock Character-level convolutional networks for text classification.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~28, 2015.
+
+\bibitem[Zhong and Raghunathan(2026)]{zhong2026weights}
+Ziqian Zhong and Aditi Raghunathan.
+\newblock Watch the weights: Unsupervised monitoring and control of fine-tuned
+  {LLM}s.
+\newblock \emph{arXiv preprint arXiv:2508.00161}, 2026.
+
+\bibitem[Zhou et~al.(2023)Zhou, Liu, Xu, Iyer, Sun, Mao, Ma, Efrat, Yu, Yu,
+  Zhang, Ghosh, Lewis, Zettlemoyer, and Levy]{zhou2023lima}
+Chunting Zhou, Pengfei Liu, Puxin Xu, Srini Iyer, Jiao Sun, Yuning Mao, Xuezhe
+  Ma, Avia Efrat, Ping Yu, Lili Yu, Susan Zhang, Gargi Ghosh, Mike Lewis, Luke
+  Zettlemoyer, and Omer Levy.
+\newblock {LIMA}: Less is more for alignment.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock arXiv:2305.11206.
+
+\end{thebibliography}

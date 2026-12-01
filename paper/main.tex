@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+\usepackage{colortbl,pifont}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{amsthm}
+\usepackage[numbers]{natbib}
+\input{arxiv_style}
+\setlength{\bibsep}{1pt plus 0.3ex}
+\renewcommand{\bibfont}{\small}
+
+\newcommand{\sugg}[1]{\textcolor{blue!60!black}{[#1]}}
+\newcommand{\figplan}[2]{%
+  \begin{figure}[h]\centering
+  \fbox{\parbox{0.9\linewidth}{\centering\small\textbf{Planned figure: #1}\\[2pt]\sugg{#2}}}
+  \end{figure}}
+\newcommand{\open}[1]{\textcolor{red!70!black}{[OPEN: #1]}}
+\usepackage[normalem]{ulem}
+\newcommand{\new}[1]{\textcolor{green!45!black}{#1}}
+\newcommand{\old}[1]{\textcolor{gray}{\sout{#1}}}
+\newenvironment{revised}{\color{green!45!black}}{}
+
+\newenvironment{removed}{\color{gray}\small[\textsc{to delete:}}{]}
+\renewcommand{\sugg}[1]{}
+\newcommand{\kst}[1]{#1\textsuperscript{\textcolor{red!70!black}{\tiny K*}}}
+
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\Val}{\mathsf{Val}}
+
+\newtheorem{definition}{Definition}
+
+\title{\texorpdfstring{A Mechanistic Foundation for the Elicitation Hypothesis}}
+\usepackage{authblk}
+\renewcommand\Affilfont{\small\itshape}
+\renewcommand\Authands{, }
+\author[1]{Edwin Agnew}
+\author[2]{Lee Sharkey}
+\affil[1]{MATS}
+\affil[2]{Goodfire}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+The \emph{Elicitation Hypothesis}, contends that post-training can only elicit from what pre-training has created within a base model. Existing evidence for this position has shown specific instances of behavioural or mechanistic reuse in post-training, but none has attempted to distinguish reuse from the creation of new mechanisms. In this work, we offer a precise mechanistic definition of what it means to reuse a mechanism: that the variables the fine-tuned model needs for a behaviour (\emph{necessity}) are still computed by the base model's mechanisms (\emph{retention}). We formulate our definition in the language of causal abstraction so that it is compatible with any choice of featurisation, including SAEs, VPD and top-activating neurons. We test our definition on edits and fine-tunes of a small 67M model whose answer is known by design. On edits built by hand, our measure of retention tells reuse from new. On trained fine-tunes, however, necessity is insufficient and we fail to measure retention: many of the base model's variables are necessary whether a task was built to reuse or to be new, and, on average over tasks, random changes of the same size need about as many or more, yet every fine-tune reads low on retention. The best cheap proxy, a VPD-based rewiring score, separates the known-answer tasks better than the published model-diffing tools we ran, but it ranks them by how much each fine-tune relies on the base model's variables, not by retention. None of these results yet carries over to realistic fine-tunes scored by LLM raters or to a 1.7B model. Since earlier mechanistic evidence also tests only necessity, we isolate measuring retention as a cruical open problem in evaluating the Elicitation Hypothesis.
+
+\end{abstract}
+
+\input{sec1_introduction}
+\input{sec2_definition}
+\input{sec3_setup}
+
+\input{sec4_results}
+
+\input{sec5_discussion}
+
+\input{sec6_related_work}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\clearpage
+\titlespacing*{\paragraph}{0pt}{3pt plus 1pt minus 1pt}{0.6em}
+\setlist[itemize]{topsep=2pt,partopsep=0pt,itemsep=1pt,parsep=0pt}
+\input{appA_setup}
+\input{appB_proxies}
+\input{appC_rate}
+\input{appD_realistic}
+\input{appE_qwen}
+
+\end{document}

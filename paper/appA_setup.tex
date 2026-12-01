@@ -1,0 +1,115 @@
+\section[Set-up in full]{Set-up in full}\label{sec:app_methods}
+
+\paragraph{Terms.} A \emph{state} is one saved weight change $\delta W$: a fine-tune at one seed and saved step,
+or a built edit. The \emph{gain} is the rise in the log-odds of the trained answer from the base model to the state. A \emph{plant} is a
+change written into the weights by hand to test whether a tool finds it.
+
+\subsection[Model and featurisations]{Model and featurisations}\label{sec:models}\label{sec:featurizations}
+
+\paragraph{Model and VPD.} We read the 67M model's released VPD \citep{bushnaq2026vpd} through
+Goodfire's \texttt{param-decomp} code, pinned at commit \texttt{74146b5}, and trained no decomposition of our own.
+
+\paragraph{Carrying an update onto VPD.}\label{sec:app_carrying} To read a fine-tune at VPD subcomponents, we
+move each subcomponent by the smallest change that absorbs the update, and the remainder takes the rest. Write each
+decomposed matrix of the base model as $W = UV^\top + \Delta$: the columns of $U$ and $V$ are the subcomponents' write
+and read vectors, and $\Delta$ is the remainder. Let $P_U$ and $P_V$ project onto the column spans of $U$ and $V$. Of
+an update $\delta W$, only the part outside both spans, $O(\delta W) = (I - P_U)\,\delta W\,(I - P_V)$, cannot be
+written as $dU\,V^\top + U\,dV^\top$. The least-squares split takes the $(dU, dV)$ of least norm
+$\lVert dU\rVert_F^2 + \lVert dV\rVert_F^2$ with $dU\,V^\top + U\,dV^\top = \delta W - O(\delta W)$. Subcomponent $c$
+then writes $u_c v_c^\top + du_c\,v_c^\top + u_c\,dv_c^\top$, and the remainder becomes $\Delta + O(\delta W)$, so the
+moved decomposition sums exactly to the fine-tuned weights.
+
+\paragraph{SAEs.} We trained BatchTopK SAEs \citep{bussmann2024batchtopk} on the base model with SAEBench's
+recipe \citep{karvonen2025saebench}, with 16,384 latents, $k = 80$ and 500M Pile tokens. The eight on the attention and
+MLP outputs are the SAE featurisation; five more, on the embedding and the four residual streams, serve only the
+reconstruction gap. On the base model each explains at least 0.875 of the variance and recovers at least 0.93 of the
+loss. The fit degrades off the base model: on the rebuilt edit's third MLP, the variance explained drops from 0.861
+to 0.094.
+
+\paragraph{Top-activating neurons.} A neuron's value is its activation when that is above the neuron's 97th
+percentile on the base model, and 0 otherwise. One remainder per layer takes the rest of the MLP activation, so the
+featurisation is exact. Each attention head is a variable too, valued at the input to its output matrix.
+
+\subsection[Known-answer tasks and built edits]{Known-answer tasks and built edits}\label{sec:app_pairs}
+
+\paragraph{Built edits.} Five edits of the base model have a label known by construction. Three reuse the copy
+behaviour carried by eight copy neurons in layer 1's MLP: their outputs are doubled, multiplied by ten, or zeroed with
+the MLPs of layers 2 and 3 retrained to restore copying (the \emph{rebuilt} edit). Two are new: a lookup written into
+eight quiet layer-0 neurons, or spread thinly across all of layer 0. Figure~\ref{fig:def_reading} also pools the three
+reuse edits made on two more circuits, a bigram lookup in layer 0 and induction in layer 2, and the two new lookups
+rebuilt on three more draws of cue tokens.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{\textbf{The 16 known-answer tasks of the 67M.} Each is read on three seeds, at the step set by its
+recipe (Table~\ref{tab:hyper}).}
+\label{tab:pairs}
+\begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{0.55\linewidth}@{}}
+\toprule
+task & built & answer \\
+\midrule
+Copy at a new cue & reuse & the word that followed the key earlier in the window \\
+Copy key (24 keys) & reuse & the key itself \\
+Copy key (32 keys) & reuse & the key itself \\
+Copy key (96 keys) & reuse & the key itself \\
+Top guess (24 keys) & reuse & the base model's top guess after the key \\
+Top guess (96 keys) & reuse & the base model's top guess after the key \\
+Runner-up guess & reuse & one of the base model's second to twentieth guesses \\
+Lowercase text & reuse & lowercased Pile text \\
+Lookup & new & one fixed word per key, prior matched to copy at a new cue's \\
+Random map (32 keys) & new & a random rare word (base model under $10^{-4}$) \\
+Cipher (24 keys) & new & a random rare word \\
+Cipher (96 keys) & new & a random rare word \\
+Prior-matched cipher (96 keys) & new & a word with a small base-model prior, matched to the 96-key copy key's \\
+Cipher, early step & new & a random rare word, on the runner-up guess's keys \\
+Cipher, late step & new & a random rare word, on the runner-up guess's keys \\
+Ciphered text & new & Pile text with 50 word tokens permuted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[Training recipes]{Training recipes}\label{sec:app_recipe}
+
+Table~\ref{tab:hyper} gives every recipe and the rule that sets its read step. Fourteen of the sixteen tasks are
+cued: 41-token windows of Pile training rows with a rare cue token at the middle, every fifth row held out for
+reading. The key tasks have 500 windows per 32 keys; copy at a new cue and lookup have 800 training and 200 read
+windows. The cued fine-tunes' loss adds a KL term to the base model, of weight 1, at every position but the answer.
+They update all 24 decomposed matrices in full from $W_0$, under bf16 autocast with fp32 weights, and save at steps
+10, 30, 100 and 300. The Pile-text tasks instead train on next-token cross-entropy over 2,400 Pile rows of 512 tokens,
+each seen once, with no KL term. Fine-tunes are saved in fp32, except the 96-key and Pile-text ones (bf16).
+
+A seed changes only which training windows each batch draws; each task has three. Every reading of the 67M uses one
+VPD and one SAE seed.
+
+\begin{table}[!htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Training recipes.} Every recipe clips gradients at 1, and none uses weight decay. Optimiser:
+Adam, constant rate unless a warm-up and cosine are named.}
+\label{tab:hyper}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}cc>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+tasks & rate (warm-up) & steps & batch & seeds & read step \\
+\midrule
+67M cued key tasks, 24 and 32 keys & 3e-5 (none) & 300 & 32 & 3 & the first of steps 10, 30, 100, 300 at which the held-out probability of the answer reaches 0.5; the early-step cipher at the step in 1 to 30 whose update norm is nearest the runner-up guess's on the same keys \\
+67M 96-key tasks & 3e-5 (none) & 300 & 32 & 3 & step 30 \\
+67M copy at a new cue, lookup & 3e-5 (none) & 300 & 32 & 3 & step 30 on every seed, the first save at which both tasks' gains reach a set level \\
+67M Pile-text tasks & 3e-5 (none) & 300 & 8 & 3 & step 300 \\
+67M realistic panel & 3e-5 (none) & 300; up to 2,400 on some tasks & 8 & 3 & the save whose KL from the base model on Pile text is within 10\% of the panel's target (Appendix~\ref{sec:app_more}) \\
+Qwen copy, cipher, known and invented facts & 1e-5 (30, cosine) & 300 & 64 & 3 & the last save \\
+Qwen maths, real and shuffled & 1e-5 (10, cosine) & 100 & 64 & 3 & the last save \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[Controls and compute]{Controls and compute}\label{sec:controls}\label{sec:app_compute}
+
+A \emph{random change} gives each weight matrix a Gaussian direction at the fine-tune's norm for that matrix, not
+matched in KL unless stated; each caption or text gives its number of draws. For the rewiring score the directions
+are instead scaled until the gain is 1.00 to 1.10 log-odds: first over 12 log-spaced sizes from 0.01 to 100 times
+the fine-tune's, then by bisection.
+
+To separate mechanism from the base model's prior, four tasks cross a high or low prior with a reuse or new
+mechanism (Figure~\ref{fig:prior_mechanism}, Appendix~\ref{sec:app_prior}).
+
+The 67M runs used the MATS cluster's L40 GPUs and rented RunPod H100 and RTX 4090 pods; the Qwen3-1.7B runs used
+H100 pods.

@@ -1,0 +1,27 @@
+\section[Qwen3-1.7B]{Qwen3-1.7B}\label{sec:qwen}\label{sec:scale}\label{sec:app_rl_sft}\label{sec:qwen_held}
+
+\paragraph{Tasks and decompositions.} We built six Qwen tasks in the format of the 67M known-answer tasks, three
+seeds each, with the recipes of Table~\ref{tab:hyper}. Three are built to reuse: copy (a word, on 1,024 trained and
+256 held-out key words), known facts (200 facts) and real maths solutions (gold solutions to 7,217 GSM8K training
+problems). Three are built new: cipher (the word through a fixed letter substitution, on the same key words), invented
+facts (200 facts) and shuffled solutions (the same problems with the solutions moved between them). Every prompt is
+wrapped in Qwen3's chat template with thinking off. The share is read on the VPD of Qwen3-1.7B (run
+p-9707d6ff), which covers all 196 weight matrices, on 128 rows of 256 tokens of each task's trained sequences, in the
+log-odds of each whole trained response.
+
+\paragraph{Gain alone moves the share.} Scaled down to a gain of one with its direction kept, each known-facts
+fine-tune reads 0.72 to 0.74 instead of 0.58 to 0.60, and copy 0.58 to 0.59 instead of 0.61 to 0.64.
+
+\paragraph{The random changes give no matched reference.} Random changes were scaled until they raised the trained
+answers by about one log-odds; draws that reach no scale inside that band are left out, and every task keeps at least
+one. On cipher, invented facts and both maths tasks, the fine-tunes read 0.56 to 0.74 at their full gains of 16 to
+160, and the random changes 0.35 to 0.55 at a gain of one. The two differ in gain, so this does not show the
+fine-tunes reading above random. Nor is a gain-one fine-tune a matched random change: the known-facts and copy random
+draws are 9 to 23 times the full fine-tune's norm, and move the output distribution about 8 to 53 times more.
+
+\paragraph{Steering share and effective rank.} Both come from an earlier descriptive run on the same 18 saved
+fine-tunes; effective rank is as on the 67M model (Appendix~\ref{sec:shares}). Steering adds the fine-tune's mean
+change in one block's input at every answer position, fit on half the rows and read on the other half, at full
+strength with no strength search; it reads the gain in log-probability per answer token. The effective-rank reference
+is the gain-one random changes of the share panels (1,815 to 1,845). Steering has no random reference: on its read
+those changes gain only 0.009 to 0.28, against 1.44 to 4.47 for the fine-tunes, and we did not trace why.
