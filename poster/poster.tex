@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \IfFileExists{librebaskerville.sty}{\usepackage{librebaskerville}}{\usepackage{mathptmx}}
 \IfFileExists{carlito.sty}{\usepackage[sfdefault]{carlito}}{\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}}
-\usepackage{graphicx,xcolor,tikz,amsmath,enumitem}
+\usepackage{graphicx,xcolor,tikz,amsmath,enumitem,hyperref}
 \usepackage{qrcode}%
 \usepackage[skip=0.25in]{caption}
 
@@ -40,7 +40,7 @@
 \begin{tikzpicture}[remember picture,overlay,x=1in,y=1in]
   \fill[mats] (current page.north west) rectangle ++(36,-4);
   \node[anchor=north west,inner sep=0] at ([shift={(1.2,-1.5)}]current page.north west)
-    {\includegraphics[width=5.8in]{figures/mats_logo_white.png}};
+    {\includegraphics[width=6.5in]{figures/mats_logo_white.png}};
   \node[anchor=west,inner sep=0,text width=21.5in,align=left] at ([shift={(8.5,-2)}]current page.north west) {%
     {\rmfamily\fontsize{60}{70}\selectfont\color{white}A Mechanistic Foundation for the Elicitation Hypothesis}\\[0.35in]
     {\fontsize{28}{34}\selectfont\color{white}Edwin Agnew\textsuperscript{1} \;\textperiodcentered\; Lee Sharkey\textsuperscript{2}}
@@ -96,7 +96,7 @@ The rescale rate tells hand-built reuse from new, but is \textbf{low for every t
 \captionof{figure}{Rescale rate (log scale). Left of each panel: hand-built edits; right: fine-tunes.
 \textcolor{reuse}{Built to reuse}, \textcolor{new}{built new}, grey: random changes of the same size.}
 
-\textbf{The rate can see a rescaling:} updates that only rescale score high at neurons and SAE latents (not at VPD).
+\textbf{$\rho$ can detect rescaling:} updates that only rescale score high at neurons and SAE latents (not at VPD).
 
 \textbf{Rescaling may be too strict:} a necessary induction head still passes the induction-head test, yet only
 10-14\% of its change is a rescaling.
@@ -121,6 +121,6 @@ reuse; $\tau$: Kendall's rank correlation with the tier.}
 \textbf{Open:} a looser equivalence of mechanism; larger models; RL.
 
 \vspace{0.1in}
-{\capsz MATS program. Paper: github.com/edwinagnew/eh-mats-writeup}
+{\capsz MATS program. Paper: \url{github.com/edwinagnew/eh-mats-writeup}}
 \end{minipage}%
 \end{document}
