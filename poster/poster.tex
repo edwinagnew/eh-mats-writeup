@@ -4,6 +4,7 @@
 \IfFileExists{librebaskerville.sty}{\usepackage{librebaskerville}}{\usepackage{mathptmx}}
 \IfFileExists{carlito.sty}{\usepackage[sfdefault]{carlito}}{\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}}
 \usepackage{graphicx,xcolor,tikz,amsmath,enumitem}
+\usepackage{qrcode}%
 \usepackage[skip=0.25in]{caption}
 
 \definecolor{mats}{HTML}{800020}
@@ -40,10 +41,12 @@
   \fill[mats] (current page.north west) rectangle ++(36,-4);
   \node[anchor=north west,inner sep=0] at ([shift={(1.2,-1.5)}]current page.north west)
     {\includegraphics[width=5.8in]{figures/mats_logo_white.png}};
-  \node[anchor=west,inner sep=0,text width=26.2in,align=left] at ([shift={(8.5,-2)}]current page.north west) {%
+  \node[anchor=west,inner sep=0,text width=21.5in,align=left] at ([shift={(8.5,-2)}]current page.north west) {%
     {\rmfamily\fontsize{60}{70}\selectfont\color{white}A Mechanistic Foundation for the Elicitation Hypothesis}\\[0.35in]
     {\fontsize{28}{34}\selectfont\color{white}Edwin Agnew\textsuperscript{1} \;\textperiodcentered\; Lee Sharkey\textsuperscript{2}}
     \quad{\fontsize{22}{28}\selectfont\color{cream}\textsuperscript{1}MATS \quad \textsuperscript{2}Goodfire}};
+  \node[anchor=north east,fill=white,inner sep=0.12in] (qr) at ([shift={(-1.0,-0.55)}]current page.north east) {\qrcode[height=2.6in]{https://github.com/edwinagnew/eh-mats-writeup/blob/main/paper.pdf}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-0.35in]qr.west) {\fontsize{30}{36}\selectfont\color{white}Read the\\[0.1in]\fontsize{30}{36}\selectfont\color{white}paper};
 \end{tikzpicture}
 
 \vspace*{4.2in}\hspace*{1.2in}%
@@ -118,6 +121,6 @@ reuse; $\tau$: Kendall's rank correlation with the tier.}
 \textbf{Open:} a looser equivalence of mechanism; larger models; RL.
 
 \vspace{0.1in}
-{\capsz MATS program. Paper: \todo{link / QR}}
+{\capsz MATS program. Paper: github.com/edwinagnew/eh-mats-writeup}
 \end{minipage}%
 \end{document}
